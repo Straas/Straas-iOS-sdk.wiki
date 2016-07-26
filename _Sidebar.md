@@ -1,6 +1,6 @@
-**Player sdk**
+# [Player sdk](https://github.com/StraaS/StraaS-iOS/wiki/Player-sdk)
 
-**Messaging Service**
+# [Messaging Service](https://github.com/StraaS/StraaS-iOS/wiki/Messaging-Service)
 
 - [How to Install](https://github.com/StraaS/StraaS-iOS/wiki/Messaging-Service#how-to-install)
 - [Register Your StraaS App](https://github.com/StraaS/StraaS-iOS/wiki/Messaging-Service#register-your-straas-app)
