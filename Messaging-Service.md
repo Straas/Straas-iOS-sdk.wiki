@@ -20,7 +20,7 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 4. Click **New Application**, and put your app bundle identifier in the **Bundle ID** field.
 5. Click **Submit** to complete registration. StraaS CMS will generate an access token for your iOS app.
 
-## Use STSSDKChatRoomManager
+## Use Chat Room
 
 #### Initialize Chat Room Manager
 
