@@ -24,7 +24,10 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 
 #### Initialize Chat Room Manager
 
-- Before initialize `STSSDKChatRoomManager`, please get a **CMS vendor access token** and a **JWT represent the user**(either a guest or a logged in member).
+- Please get a **CMS vendor access token** before initialize `STSSDKChatRoomManager`.
+- User identity
+  - If user is a logged in member, a `JWT` is needed. ([Create a JWT for your member using server API](https://github.com/StraaS/web-document/wiki/Create-Member-Token))
+  - Set `JWT` to `nil` for guest user.
 - Then create an `STSSDKChatRoomManager` instance using factory method.
 
 ``` objc
