@@ -1,4 +1,7 @@
 ## [Player sdk](https://github.com/StraaS/StraaS-iOS/wiki/Player-sdk)
+- [Installation](https://github.com/StraaS/StraaS-iOS/wiki/Player-sdk#installation)
+- [Getting Started](https://github.com/StraaS/StraaS-iOS/wiki/Player-sdk#getting-started)
+- [Example](https://github.com/StraaS/StraaS-iOS/wiki/Player-sdk#example)
 
 ## [Messaging Service](https://github.com/StraaS/StraaS-iOS/wiki/Messaging-Service)
 
