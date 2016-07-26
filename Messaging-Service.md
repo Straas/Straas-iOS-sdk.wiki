@@ -27,7 +27,7 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 - Before initialize `STSSDKChatRoomManager`, please get a **CMS vendor access token** and a **JWT represent the user**(either a guest or a logged in member).
 - Then create an `STSSDKChatRoomManager` instance using factory method.
 
-```
+``` objc
 NSString * accessToken = @"6d2eb151363ed0a10c53df11b7631e7b2e213b30";
 NSString * JWT = @"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZW1iZXJfbmFtZSI6Im51bWJlciIsIm5pY2tfbmFtZSI6InN0cmluZyJ9.Un5mqs7lWHyzMaNv7-zVH0ZEDQMPdwQDIAfPHaA5trA";
 
@@ -41,14 +41,14 @@ STSSDKChatRoomManager * manager = [STSSDKChatRoomManager managerWithAccessToken:
 - Once chat room is connected, all properties(expect `JWT`) or other methods are ready to use.
 - If another channel was connected previously, `connectToChannel:` will reset all properties(expect `JWT`).
 
-```
+``` objc
 [[NSNotificationCenter defaultCenter] addObserver:self
                                          selector:@selector(connected:)
                                              name:STSSDKChatRoomDidConnectNotification
                                            object:nil];
 [manager connectToChannel:@"hash code"];
 ```
-```
+``` objc
 - (void)connected:(NSNotification *)notification {
     // chat room is ready
 }
@@ -59,7 +59,7 @@ STSSDKChatRoomManager * manager = [STSSDKChatRoomManager managerWithAccessToken:
 - `listUsersWithMaxCount:` can fetch at most 200 users.
 - `memberCount` & `guestCount` reflect chat room user changes immediately.
 
-```
+``` objc
 NSArray * users = [manager listUsersWithMaxCount:50];
 NSUInteger userCount = manager.memberCount + manager.guestCount;
 ```
@@ -69,13 +69,13 @@ NSUInteger userCount = manager.memberCount + manager.guestCount;
 - `STSSDKChatRoomManager` update messages in real-time. An `STSSDKChatRoomMessagesDidChangeNotification` will be posted if new messages has arrived or old messages has been removed.
 - The `allMessages` reflect the changes immediately, and it contains all messages since chat room connected.
 
-```
+``` objc
 [[NSNotificationCenter defaultCenter] addObserver:self
                                          selector:@selector(messagesChanged:)
                                              name:STSSDKChatRoomMessagesDidChangeNotification
                                            object:nil];
 ```
-```
+``` objc
 - (void)messagesChanged:(NSNotification *)notification {
     // there are new messages, or some messages were removed
 }
@@ -86,7 +86,7 @@ NSUInteger userCount = manager.memberCount + manager.guestCount;
 - Call `sendMessage:` to post message.
 - Beware of `cooldown` of the chat room. Try to send message during before cooldown reset will end with failure.
 
-```
+``` objc
 [manager sendMessage:@"Welcome!"];
 ```
 
@@ -95,14 +95,14 @@ NSUInteger userCount = manager.memberCount + manager.guestCount;
 - `STSSDKChatRoomManager` will post an `STSSDKChatRoomDidDisconnectNotification` if the chat room disconnected.
 - All properties keep the loaded data after disconnected. Methods other than `connectToChannel:` will perform the early return.
 
-```
+``` objc
 [[NSNotificationCenter defaultCenter] addObserver:self
                                          selector:@selector(disconnected:)
                                              name:STSSDKChatRoomDidDisconnectNotification
                                            object:nil];
 [manager disconnct];
 ```
-```
+``` objc
 - (void)disconnected:(NSNotification *)notification {
     // connection with chat room was closed
 }
