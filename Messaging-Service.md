@@ -1,5 +1,3 @@
-# StraaS Messaging SDK
-
 StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Service.
 
 ## How to Install
