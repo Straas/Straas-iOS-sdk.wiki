@@ -28,7 +28,7 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 - User identity
   - If user is a logged in member, a `JWT` is needed.
     - If your member is not in StraaS, [create a new member in StraaS](https://github.com/StraaS/web-document/wiki/Register-a-member-avatar-in-StraaS#create-a-new-member).
-    - Then [create a JWT for your member using server API](https://github.com/StraaS/web-document/wiki/Create-Member-Token).
+    - Then [create a JWT for your member using server API](https://github.com/StraaS/web-document/wiki/Authentication#get-a-member-token).
   - Set `JWT` to `nil` for guest user.
 - Then create an `STSSDKChatRoomManager` instance using factory method.
 
