@@ -9,7 +9,7 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 
 #### Manual Installation
 
-- Download [latest release of StraaS-iOS-SSDK](https://github.com/StraaS/ios-sdk/releases/latest).
+- Download [latest release of StraaS-iOS-SSDK](https://github.com/StraaS/StraaS-iOS-sdk/releases/latest).
 - Extract zip file and add `StraaSMessagingSDK.framework` into your project as an embedded binary.
 
   <img src="embedded_binary.png" width="720">
