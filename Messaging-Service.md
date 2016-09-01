@@ -4,17 +4,23 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 
 #### CocoaPods
 
-- Add this line to your *Podfile*: `pod 'StraaS-iOS-SDK/Messaging'`.
+- Add following lines to your *Podfile*:
+
+  ```
+  use_framework!
+  pod 'StraaS-iOS-SDK/Messaging'
+  ```
+
 - And run `pod install` in command line.
 
 #### Manual Installation
 
 - Download [latest release of StraaS-iOS-SDK](https://github.com/StraaS/StraaS-iOS-sdk/releases/latest).
-- Extract zip file and add `StraaSMessagingSDK.framework` into your project as an embedded binary.
+- Extract zip file and add `StraaSMessagingSDK.framework` into your project as a linked framework.
 
-  <img src="embedded_binary.png" width="720">
+- Install dependencies: [AFNetworking](https://github.com/AFNetworking/AFNetworking) and [Socket.IO-Client-Swift](https://github.com/socketio/socket.io-client-swift) as AFNetworking.framework & SocketIOClientSwift.framwrok.
 
-- Install dependencies: [AFNetworking](https://github.com/AFNetworking/AFNetworking) and [Socket.IO-Client-Swift](https://github.com/socketio/socket.io-client-swift)
+<img src="linked_frameworks.png" width="720">
 
 ## Register Your StraaS App
 
