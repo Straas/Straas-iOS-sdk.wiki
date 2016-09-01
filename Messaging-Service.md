@@ -18,7 +18,7 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 - Download [latest release of StraaS-iOS-SDK](https://github.com/StraaS/StraaS-iOS-sdk/releases/latest).
 - Extract zip file and add `StraaSMessagingSDK.framework` into your project as a linked framework.
 
-- Install dependencies: [AFNetworking](https://github.com/AFNetworking/AFNetworking) and [Socket.IO-Client-Swift](https://github.com/socketio/socket.io-client-swift) as AFNetworking.framework & SocketIOClientSwift.framwrok.
+- Install dependencies: [AFNetworking](https://github.com/AFNetworking/AFNetworking) and [Socket.IO-Client-Swift](https://github.com/socketio/socket.io-client-swift) as AFNetworking.framework & SocketIOClientSwift.framewrok.
 
 <img src="linked_frameworks.png" width="720">
 
