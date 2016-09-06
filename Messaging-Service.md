@@ -24,10 +24,10 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 
 ## Register Your StraaS App
 
-- Please sign up [**StraaS.io** CMS](https://cms.straas.io) first.
+- Please contact and sign up in **StraaS.io**
 - Contact [**StraaS.io** support](https://straas.io/#contact) to register your iOS app.
-- Your **StraaS.io account ID** & **iOS app bundle identifier** are required for registration.
-- An **app client ID** will be granted.
+- Your **StraaS.io account_id** & **iOS app bundle identifier (bundle Id)** are required for registration.
+- An **client_id** will be granted.
 
 ## Use Chat Room
 
@@ -37,7 +37,7 @@ Please refer to [VideoChat sample project](https://github.com/StraaS/StraaS-iOS-
 
 #### StraaS Application
 
-- Add key `STSSDKClientID` with **StraaS app client ID** as string value to the `Info.plist`.
+- Add key `STSSDKClientID` with **client_id** as string value to the `Info.plist`.
 
   <img src="client_id.png" width="720">
 
