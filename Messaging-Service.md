@@ -7,7 +7,7 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 - Add following lines to your *Podfile*:
 
   ```
-  use_framework!
+  use_frameworks!
   pod 'StraaS-iOS-SDK/Messaging'
   ```
 
@@ -53,7 +53,7 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
   STSChatManager * manager = [STSChatManager new];
   ```
 
-- `STSChatManager` supports multi-channel connection. You can create manager once and use it to manage all chat channel in the app.
+- `STSChatManager` supports multi-connection. You can create manager once and use it to manage all chat rooms in the app.
 - `STSChatManager` instance methods execute asynchronously. Delegate method or handler block will be called when operation completed.
 - User identity
   - **StraaS.io** supports membership integration.
@@ -66,41 +66,41 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 
 ``` objc
 NSString * JWT;
-NSString * channelCode;
-// and then set JWT & channelCode before connect to channel
+NSString * chatRoomName;
+// and then set JWT & chatRoomName before connect to chat room
 ```
 
 ``` objc
-[manager connectToChannel:channelCode JWT:JWT autoCreate:YES eventDelegate:self];
+[manager connectToChatRoom:chatRoomName JWT:JWT autoCreate:YES eventDelegate:self];
 ```
 
 ``` objc
-// set or remove event delegate using `setEventDelegate:forChannel:`
-[manager setEventDelegate:nil forChannel:channelCode];
+// set or remove event delegate using `setEventDelegate:forChatRoom:`
+[manager setEventDelegate:nil forChatRoom:chatRoomName];
 ```
 
 ``` objc
 #pragma mark STSChatEventDelegate
 
-- (void)channelConnected:(NSString *)channelCode {
+- (void)chatRoomConnected:(NSString *)chatRoomName {
     // chat room is ready
 }
 
-- (void)channel:(NSString *)channelCode failToConnect:(NSError *)error {
-    // can't connect to channel
+- (void)chatRoom:(NSString *)chatRoomName failToConnect:(NSError *)error {
+    // can't connect to chat room
 }
 ```
 
 #### Leave Chat Room
 
 ``` objc
-[manager disconnectFromChannel:channelCode];
+[manager disconnectFromChatRoom:chatRoomName];
 ```
 
 ``` objc
 #pragma mark STSChatEventDelegate
 
-- (void)channelDisconnected:(NSString *)channelCode {
+- (void)chatRoomDisconnected:(NSString *)chatRoomName {
     // connection with chat room was closed
 }
 ```
@@ -109,7 +109,7 @@ NSString * channelCode;
 
 ``` objc
 NSArray * usersInChat;
-[manager getUsersForChannel:channelCode success:^(NSArray<STSChatUser *> * users) {
+[manager getUsersForChatRoom:chatRoomName success:^(NSArray<STSChatUser *> * users) {
     usersInChat = users;
 } failure:^(NSError * error) {
     // error handling
@@ -120,7 +120,7 @@ NSArray * usersInChat;
 
 ``` objc
 NSArray * chatMessages;
-[manager getMessagesForChannel:channelCode success:^(NSArray<STSChatMessage *> * messages) {
+[manager getMessagesForChatRoom:chatRoomName success:^(NSArray<STSChatMessage *> * messages) {
     chatMessages = messages;
 } failure:^(NSError * error) {
     // error handling
@@ -132,8 +132,8 @@ NSArray * chatMessages;
 Try to update a member user name will end with failure.
 
 ``` objc
-[manager updateGuestNickname:@"A girl has no name" channel:channelCode success:^() {
-    // update success, next `channel:usersUpdated:` delegate method call should reflect this change
+[manager updateGuestNickname:@"A girl has no name" chatRoom:chatRoomName success:^() {
+    // update success, next `chatRoom:usersUpdated:` delegate method call should reflect this change
 } failure:^(NSError * error) {
     // error handling
 }];
@@ -142,7 +142,7 @@ Try to update a member user name will end with failure.
 ``` objc
 #pragma mark STSChatEventDelegate
 
-- (void)channel:(nonnull NSString *)channelCode usersUpdated:(nonnull NSArray<STSChatUser *> *)users {
+- (void)chatRoom:(nonnull NSString *)chatRoomName usersUpdated:(nonnull NSArray<STSChatUser *> *)users {
     // users updated
 }
 ```
@@ -152,9 +152,9 @@ Try to update a member user name will end with failure.
 Beware of `cooldown` of the chat room. Try to send message during before cooldown reset will end with failure.
 
 ``` objc
-if ([manager cooldownForChannel:channelCode] == 0) {
-    [manager sendMessage:@"Valar Morghulis" channel:channelCode success:^() {
-        // message sent, `channel:messageAdded:` delegate method should be called right after.
+if ([manager cooldownForChatRoom:chatRoomName] == 0) {
+    [manager sendMessage:@"Valar Morghulis" chatRoom:chatRoomName success:^() {
+        // message sent, `chatRoom:messageAdded:` delegate method should be called right after.
     } failure:^(NSError * error) {
         // error handling
     }];
@@ -164,15 +164,15 @@ if ([manager cooldownForChannel:channelCode] == 0) {
 ``` objc
 #pragma mark STSChatEventDelegate
 
-- (void)channel:(nonnull NSString *)channelCode messageAdded:(nonnull STSChatMessage *)message {
+- (void)chatRoom:(nonnull NSString *)chatRoomName messageAdded:(nonnull STSChatMessage *)message {
     // new message arrived
 }
 ```
 
-#### Connected channels, chat & current user
+#### Connected chat room names, chat & current user
 
 ``` objc
-NSSet * channels = [manager connectedChannels];
-STSChat * chat = [manager chatForChannel:channelCode];
-STSChatUser * currentUser = [manager currentUserForChannel:channelCode];
+NSSet * chatRoomNameSet = [manager connectedChatRoomNames];
+STSChat * chat = [manager chatForChatRoom:chatRoomName];
+STSChatUser * currentUser = [manager currentUserForChatRoom:chatRoomName];
 ```
