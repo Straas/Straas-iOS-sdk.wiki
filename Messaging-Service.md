@@ -31,6 +31,10 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 
 ## Use Chat Room
 
+#### UI example
+
+Please refer to [VideoChat sample project](https://github.com/StraaS/StraaS-iOS-sdk/tree/master/Examples)
+
 #### StraaS Application
 
 - Add key `STSSDKClientID` with **StraaS app client ID** as string value to the `Info.plist`.
