@@ -18,7 +18,20 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 - Download [latest release of StraaS-iOS-SDK](https://github.com/StraaS/StraaS-iOS-sdk/releases/latest).
 - Extract zip file and add `StraaSMessagingSDK.framework` into your project as a linked framework.
 
-- Install dependencies: [AFNetworking](https://github.com/AFNetworking/AFNetworking) and [Socket.IO-Client-Swift](https://github.com/socketio/socket.io-client-swift) as `AFNetworking.framework` & `SocketIOClientSwift.framewrok`.
+- Install [AFNetworking](https://github.com/AFNetworking/AFNetworking)
+  - [Installation with Carthage](https://github.com/AFNetworking/AFNetworking#installation-with-carthage)
+  - Or download `AFNetworking.framework` from [AFNetworking releases](https://github.com/AFNetworking/AFNetworking/releases)
+
+- Install [Socket.IO-Client-Swift](https://github.com/socketio/socket.io-client-swift)
+  - Add `github "socketio/socket.io-client-swift"` to `Cartfile`
+  - Run `carthage update socket.io-client-swift --platform ios`
+  - Open `Carthage/Checkouts/socket.io-client-swift/Socket.IO-Client-Swift.xcodeproj`
+  - Go to `Build Settings` of `SocketIO-iOS` target
+  - Change the `Product Name` from `SocketIO` to `SocketIOClientSwift`.
+  - Run `carthage build Socket.IO-Client-Swift --platform ios`
+  - You will find `SocketIOClientSwift.framework` in `Carthage/Build/`
+
+- Add both `AFNetworking.framework` and `SocketIOClientSwift.framework` into your project.
 
 <img src="linked_frameworks.png" width="720">
 
