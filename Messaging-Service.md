@@ -2,13 +2,25 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 
 ## How to Install
 
+Requires Swift 3/Xcode 8.x
+
+If you need swift 2.2, please use 0.2.0.
+
 #### CocoaPods
 
 - Add following lines to your *Podfile*:
 
   ```
   use_frameworks!
-  pod 'StraaS-iOS-SDK/Messaging'
+  post_install do |installer|
+      installer.pods_project.targets.each do |target|
+          target.build_configurations.each do |config|
+              config.build_settings['SWIFT_VERSION'] = '3.0'
+          end
+      end
+  end
+
+  pod 'StraaS-iOS-SDK/Messaging', '~> 0.3.0'
   ```
 
 - And run `pod install` in command line.
@@ -25,15 +37,11 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
 - Install [Socket.IO-Client-Swift](https://github.com/socketio/socket.io-client-swift)
   - Add `github "socketio/socket.io-client-swift"` to `Cartfile`
   - Run `carthage update socket.io-client-swift --platform ios`
-  - Open `Carthage/Checkouts/socket.io-client-swift/Socket.IO-Client-Swift.xcodeproj`
-  - Go to `Build Settings` of `SocketIO-iOS` target
-  - Change the `Product Name` from `SocketIO` to `SocketIOClientSwift`.
-  - Run `carthage build Socket.IO-Client-Swift --platform ios`
-  - You will find `SocketIOClientSwift.framework` in `Carthage/Build/`
+  - You will find `SocketIO.framework` in `Carthage/Build/`
 
-- Add both `AFNetworking.framework` and `SocketIOClientSwift.framework` into your project.
+- Add both `AFNetworking.framework` and `SocketIO.framework` into your project.
 
-<img src="linked_frameworks.png" width="720">
+<img src="embedded_binary.png" width="720">
 
 ## Register Your StraaS App
 
