@@ -20,7 +20,9 @@ If you need swift 2.2, please use 0.2.0.
       end
   end
 
-  pod 'StraaS-iOS-SDK/Messaging', '~> 0.3.0'
+  target '<YOUR_TARGET_NAME>' do
+      pod 'StraaS-iOS-SDK/Messaging', '~> 0.3.0'
+  end
   ```
 
 - And run `pod install` in command line.
