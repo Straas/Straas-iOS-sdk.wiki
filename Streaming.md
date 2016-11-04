@@ -18,7 +18,7 @@ Then run pod install in command line.
 
 ### Permission
 
-StraaS Streaming SDK needs the permission of the camera and the microphone. You must add the **NSCameraUsageDescription** key in your app's Info.plist to access the device's camera in iOS 10.0 and later.
+StraaS Streaming SDK needs the permission of the camera and the microphone. You must add the **NSCameraUsageDescription** and **NSMicrophoneUsageDescription** key in your app's Info.plist to access the device's camera in iOS 10.0 and later.
 
 ### Configure your application
 
