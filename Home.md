@@ -9,11 +9,6 @@ StraaS iOS Frameworks:
 
   Messaging Service framework for **Realtime Chat Room**
 
-- **StraaSSDK.framework**
+- **StraaSStreamingSDK.framework**
 
-  Video Streaming framework includes following features
-  - **Video Playback**
-  - **Advertisement**
-  - **Subscription**
-  - **Analytics**
-
+  Provides an easy way to establish a Real-Time streaming to StraaS!
