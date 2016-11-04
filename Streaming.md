@@ -86,4 +86,4 @@ You can call `stopStreaming` to stop streaming and preview.
 [streamingManager stopStreaming];
 ```
 
-See [API Document]() for more details.
+See [API Document](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK) for more details.
