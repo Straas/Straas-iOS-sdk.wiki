@@ -7,7 +7,7 @@ Requires Swift 3/Xcode 8.x
 If you need swift 2.2, please use 0.2.0.
 
 #### CocoaPods
-
+- Suggest CocoaPods version upper than 1.1.0
 - Add following lines to your *Podfile*:
 
   ```
@@ -21,7 +21,7 @@ If you need swift 2.2, please use 0.2.0.
   end
 
   target '<YOUR_TARGET_NAME>' do
-      pod 'StraaS-iOS-SDK/Messaging', '~> 0.3.0'
+      pod 'StraaS-iOS-SDK/Messaging', '~> 0.6.1'
   end
   ```
 
