@@ -1,76 +1,8 @@
 StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Service.
 
-## How to Install
+## Use StraaSMessagingSDK
 
-Requires Swift 3/Xcode 8.x
-
-If you need swift 2.2, please use 0.2.0.
-
-#### CocoaPods
-- Suggest CocoaPods version upper than 1.1.0
-- Add following lines to your *Podfile*:
-
-  ```
-  use_frameworks!
-  post_install do |installer|
-      installer.pods_project.targets.each do |target|
-          target.build_configurations.each do |config|
-              config.build_settings['SWIFT_VERSION'] = '3.0'
-          end
-      end
-  end
-
-  target '<YOUR_TARGET_NAME>' do
-      pod 'StraaS-iOS-SDK/Messaging', '~> 0.6.1'
-  end
-  ```
-
-- And run `pod install` in command line.
-
-#### Manual Installation
-
-- Download [latest release of StraaS-iOS-SDK](https://github.com/StraaS/StraaS-iOS-sdk/releases/latest).
-- Extract zip file and add `StraaSMessagingSDK.framework` into your project as a linked framework.
-
-- Install [AFNetworking](https://github.com/AFNetworking/AFNetworking)
-  - [Installation with Carthage](https://github.com/AFNetworking/AFNetworking#installation-with-carthage)
-  - Or download `AFNetworking.framework` from [AFNetworking releases](https://github.com/AFNetworking/AFNetworking/releases)
-
-- Install [Socket.IO-Client-Swift](https://github.com/socketio/socket.io-client-swift)
-  - Add `github "socketio/socket.io-client-swift"` to `Cartfile`
-  - Run `carthage update socket.io-client-swift --platform ios`
-  - You will find `SocketIO.framework` in `Carthage/Build/`
-
-- Add both `AFNetworking.framework` and `SocketIO.framework` into your project.
-
-<img src="embedded_binary.png" width="720">
-
-## Register Your StraaS App
-
-- Please contact and sign up in **StraaS.io**
-- Contact [**StraaS.io** support](https://straas.io/#contact) to register your iOS app.
-- Your **StraaS.io account_id** & **iOS app bundle identifier (bundle Id)** are required for registration.
-- An **client_id** will be granted.
-
-## Use Chat Room
-
-#### UI example
-
-Please refer to [VideoChat sample project](https://github.com/StraaS/StraaS-iOS-sdk/tree/master/Examples)
-
-#### StraaS Application
-
-- Add key `STSSDKClientID` with **client_id** as string value to the `Info.plist`.
-
-  <img src="client_id.png" width="720">
-
-- Configure your application with following code.
-
-  ``` objc
-  [STSApplication configureApplication:^(BOOL success, NSError *error) {
-      // If success, StraaS iOS SDK are ready to use.
-  }];
-  ```
+###### Be sure to [fill up our SDK credential](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Credential#configure-your-application) and read [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Messaging-Installation).
 
 #### Initialize Chat Room Manager
 
