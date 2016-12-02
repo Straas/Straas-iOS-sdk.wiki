@@ -1,0 +1,43 @@
+## Overview
+
+StraaS iOS Messaging UI is built on [StraaS-iOS-sdk/Examples](https://github.com/StraaS/StraaS-iOS-sdk/tree/master/Examples). We made Messaging UI by using [SlackTextViewController](https://github.com/slackhq/SlackTextViewController) and [SDWebImage](https://github.com/rs/SDWebImage) to establish a ChatRoom UI.
+
+## Use ChatRoom as Messaging UI
+
+** Be sure to [fill up our SDK credential](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Credential#configure-your-application).** and read [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Messaging-Installation)
+
+
+1. Replace JWT & chatRoomName by your business logic in ChatViewController.m class.
+
+2. present ChatStickerViewController
+
+  If you use `UINavigationController` to enter example ChatRoom, the code may seem like
+
+```
+  - (void)eventToEnterChatRoom {
+    ChatStickerViewController * messageViewController = [ChatStickerViewController new];
+    [self.navigationController pushViewController:messageViewController animated:YES];
+  }
+```
+then you will enter ChatStickerViewController with your JWT & chatRoomName!
+
+#### Custom Messaging UI
+
+Since iOS ChatRoom UI is open source, you can do whatever you want to customize your message UI.
+
+You may get more informations about how to customize on [SlackTextViewController](https://github.com/slackhq/SlackTextViewController) since we use this library as base to build our ChatRoom UI.
+
+#### Update to latest message UI
+If you've forked our repository, it is free to do any customized change about your own message UI. To keep updated, you just need to pull our StraaS-iOS-sdk master branch to your forked one. After solving some conflicts, you can enjoy the latest version of message UI with your own customization.
+
+## Update ChatViewController to have sticker input feature
+
+This chapter shows how to update your existing message UI to have sticker input view if you don't have this feature yet.
+
+1. Pull the latest version example.
+2. copy `ChatRoom` directory in `VideoChat` to your project.
+
+  NOTE: If you've made modifications to our example, you should resolve the conflicts may be caused.
+3. Use `ChatStickerViewController` as the main ViewController to build your message UI instead of using `ChatViewController`.
+
+Then, build your project, you should have the message UI with stickerInputView. If still don't work, please pull our example to see how it work.
