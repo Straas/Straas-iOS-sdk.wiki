@@ -7,8 +7,8 @@
 
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#Installation)
 - [Play a stream](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#play_a_stream)
-  - [live](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#live)
   - [video](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#video)
+  - [live](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#live)
   - [playlist](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#playlist)
 - [Retrieve Media data](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#Retrieve_Media_data)
 - [Custom UI](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#Custom_UI)
