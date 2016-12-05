@@ -16,7 +16,7 @@ Add following lines to your *Podfile*:
 **Be sure to [fill up SDK Authentication](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application).**
 
 ## Initialization
-After successfully configured application, it means you can Retrieve media via [`STSCMSManager`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSCMSManager.html)  and play media via [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) as guest. To configure member, refer to [here](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#configure-member).
+After successfully configured application, it means you can retrieve media via [`STSCMSManager`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSCMSManager.html)  and play media via [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) as guest. To configure member, refer to [here](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#configure-member).
 To Initialize a `STSSDKPlayerView`, you can use either code or nib to do this just like any other UIView class.
 Create from code:
 ```objc
