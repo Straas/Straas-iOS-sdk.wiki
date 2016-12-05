@@ -13,7 +13,7 @@ Add following lines to your *Podfile*:
 
 ## Getting started
 
-** Be sure to [fill up SDK Authentication](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application).**
+**Be sure to [fill up SDK Authentication](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application).**
 
 ## Initialization
 After successfully configured application, it means you can Retrieve media via [`STSCMSManager`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSCMSManager.html)  and play media via `STSSDKPlayerView` as guest. To configure member, here(https://github.com/StraaS/StraaS-iOS-sdk/wiki/Playser-sdk#configure_member).
