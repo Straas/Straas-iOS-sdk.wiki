@@ -4,7 +4,7 @@ StraaS Configuration implements authentication of developer. Only after passing 
 
 ## Getting Started
 
-This chapter will show you hot to initialize StraaS configuration module.
+This chapter will show you how to initialize StraaS configuration module.
 
 ## Configure your application
 
