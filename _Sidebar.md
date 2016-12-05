@@ -1,6 +1,6 @@
 
 ## Authentication
-- [SDK Configuration](https://github.com/StraaS/StraaS-iOS/wiki/SDK-Credential)
+- [SDK Configuration](https://github.com/StraaS/StraaS-iOS/wiki/SDK-Configuration)
 - [User Identity](https://github.com/StraaS/StraaS-iOS/wiki/User-Identity)
 
 ## Player
