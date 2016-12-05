@@ -1,10 +1,10 @@
 ## Overview
 
-StraaS Credential implements authentication of developer. Only after passing the validation, developer can start using services in StraaS SDK.
+StraaS Configuration implements authentication of developer. Only after passing the validation, developer can start using services in StraaS SDK.
 
 ## Getting Started
 
-This chapter will show you hot to initialize StraaS credential module.
+This chapter will show you hot to initialize StraaS configuration module.
 
 ## Configure your application
 
