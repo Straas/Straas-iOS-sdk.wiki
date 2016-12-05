@@ -17,15 +17,17 @@ Add following lines to your *Podfile*:
 
 ## Initialization
 After successfully configured application, it means you can retrieve media via [`STSCMSManager`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSCMSManager.html)  and play media via [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) as guest. To configure member, refer to [here](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#configure-member).
+
 To Initialize a `STSSDKPlayerView`, you can use either code or nib to do this just like any other UIView class.
-Create from code:
+
+1. Create from code:
 ```objc
 //Initialize a playerView which has 320 width, 180 height
 STSSDKPlayerView * playerView = [[STSSDKPlayerView alloc] initWithFrame:CGRectMake(0,0,320,180)];
 //Add playerView to the view you want to add. Assume add to current ViewController.
 [self.view addSubview:playerView];
 ```
-Create from nib:
+2. Create from nib:
 
 Create a nib view and link to `STSSDKPlayerView`
 <img src="http://imgur.com/IbTCVwx.png">
