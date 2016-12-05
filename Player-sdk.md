@@ -1,105 +1,125 @@
-# iOS StraaSSDK
-iOS StraaSSDK is a player library for iOS platform made by straas.io corp.
+## Overview
+
+StraaS Player SDK is a player library for iOS platform made by straas.io corp.
 
 ## Installation
+**Requires Swift 3/Xcode 8.x** or later.
 
-First, add StraaSSDK into your Xcode project
-<br>![Imgur](http://i.imgur.com/ul4NFk9.png)
-<br>don't forget check **Copy items if needed** when you add our SDK into your project<br><br>
-Second, since we use cocoapods to manage framework dependency,
-you should use [cocoapods](https://cocoapods.org/) to add [KVOController](https://github.com/facebook/KVOController) and [CocoaLumberjack/Swift](https://github.com/CocoaLumberjack/CocoaLumberjack) into your podfile.
-for example:
-
+#### CocoaPods
+Add following lines to your *Podfile*:
 ```ruby
-#target to the scheme which will use StraaSSDK
-target 'AppUseStraaSSDK' do
-  # donnot forget to add use_frameworks!
-  use_frameworks!
-
-  # add the following framework into Podfile
-  pod 'KVOController', '~>1.1'
-  pod 'CocoaLumberjack/Swift', '~>2.3.0'
-
-  # add other framework you may need to use
-  pod 'someoFrameworks' ...
-end
+  pod 'StraaS-iOS-sdk/Player'
 ```
-after all this steps, check your General project setting would like
-![Imgur](https://i.imgur.com/jUyQI5P.png)
-<br>Great! you have finished all the installations! You can use our SDK now.
 
 ## Getting started
-iOS StraaSSDK is quiet simple to be used. We have implement the basic
-**STSSDKPlayerView**, which include the basic function a player should have,
-like play, puase, seek, and replay. You should just set the **STSSDKPlayerViewDelegate**
-in the ViewController you want to contain **STSSDKPlayerView**. implement the following callback
-```objective-c
-- (void)playerViewStartPlaying:(STSSDKPlayerView * _Nonnull)playerView;
-- (void)playerView:(STSSDKPlayerView * _Nonnull)playerView onBuffering:(BOOL)buffering;
-- (void)playerViewDidPlayToEnd:(STSSDKPlayerView * _Nonnull)playerView;
-- (void)playerViewPaused:(STSSDKPlayerView * _Nonnull)playerView;
-- (void)playerViewOnError:(STSSDKPlayerView * _Nonnull)playerView;
+
+** Be sure to [fill up SDK Authentication](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application).**
+
+## Initialization
+After successfully configured application, it means you can Retrieve media via [`STSCMSManager`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSCMSManager.html)  and play media via `STSSDKPlayerView` as guest. To configure member, here(https://github.com/StraaS/StraaS-iOS-sdk/wiki/Playser-sdk#configure_member).
+To Initialize a `STSSDKPlayerView`, you can use either code or nib to do this just like any other UIView class.
+Create from code:
+```objc
+//Initialize a playerView which has 320 width, 180 height
+STSSDKPlayerView * playerView = [[STSSDKPlayerView alloc] initWithFrame:CGRectMake(0,0,320,180)];
+//Add playerView to the view you want to add. Assume add to current ViewController.
+[self.view addSubview:playerView];
 ```
-and then, call the method in STSSDKPlayerView
-```objective-c
-/***
-streamURL is the URL you want to play, usually is m3u8.playlist
-accountId is the StraaS CMS account id we provide to you.
-videoId is the videoId you set in StraaS CMS.
-videoName is the videoName you set in StraaS CMS.
-***/
-- (void)loadStreamURL:(NSURL * _Nonnull)streamURL
-            accountId:(NSString * _Nonnull)accountId
-              videoId:(NSString * _Nonnull)videoId
-            videoName:(NSString * _Nonnull)videoName;
+Create from nib:
+
+Create a nib view and link to `STSSDKPlayerView`
+<img src="http://imgur.com/IbTCVwx.png">
+
+#### Configure member
+
+To identify member, you have to set member JWT to [`STSCMSManager`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSCMSManager.html)  sharedManager
+```objc
+[[STSCMSManager sharedManager] setJWT:@"your_member_JWT" completion:^(BOOL success){
+  //If success, means you can retrieve and play media with the member's authority.
+}];
 ```
-if you set the wrong accountId, videoId, or videoName, Logs may not
-be sent to our server correctly. Please check that all of the input data is correct.
+## Play a stream
+iOS StraaSPlay is simple to be used. We have implement the basic view as
+`STSSDKPlayerView`, which include the basic function a player should have,
+like play, puase, seek, and replay. You should conform the [**STSPlayerPlaybackEventDelegate**](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Protocols/STSPlayerPlaybackEventDelegate.html) and [**STSSDKPlayerViewDelegate**](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Protocols/STSSDKPlayerViewDelegate.html) protocols
+in the ViewController you want to contain **STSSDKPlayerView**. This two protocols will be needed in whatever mode you want to play.
 
-## Example
-```objective-c
-//This ViewController would conform PlayerViewDelegate
-@interface ViewController ()<PlayerViewDelegate>
-//Assume you have linked playerView to your nib
-@property (weak, nonatomic) IBOutlet STSSDKPlayerView *playerView;
-@end
-
-@implementation ViewController
-
-- (void)viewDidLoad {
-  [super viewDidLoad];
-    //set delegate to the viewController who would implement the
-    self.playerView.delegate = self;
-    NSURL * urlYouWantToPlay = [NSURL URLWithString:@"http://devimages.apple.com/iphone/samples/bipbop/bipbopall.m3u8"];
-    //Redmine: before you called this method, you should get your accountId, videoId, videoName from our cms server, or the logs could be lost. learn more: https://straas.github.io/web-document/
-    [self.playerView loadStreamURL:urlYouWantToPlay
-                         accountId:@"accountId"
-                           videoId:@"videoId"
-                         videoName:@"videoName"];
-}
-
-#pragma mark - PlayerViewDelegate
-- (void)playerViewStartPlaying:(STSSDKPlayerView *)playerView {
-    //as soon as playerView start playing, this method would be called.
-}
-
-- (void)playerView:(STSSDKPlayerView *)playerView onBuffering:(BOOL)buffering {
-    //as playerView is getting buffering or nearly ready to play, this method would get called.
-    //when buffering = true, means video cannot play right now, vice versa.
-}
-
-- (void)playerViewDidPlayToEnd:(STSSDKPlayerView *)playerView {
-    //as playerView did play current video to the end, this method would be called.
-}
-
-- (void)playerViewPaused:(STSSDKPlayerView *)playerView {
-    //as playerView did pause, this method would be called.
-}
-
-- (void)playerViewOnError:(STSSDKPlayerView *)playerView {
-    //as something error occurred to playerView, this method would be called.
-}
-
+#### video
+You can call the method `loadVideoWithId:` in [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) to play a video. For example:
+```objC
+STSSDKPlayerView * playerView = [STSSDKPlayerView new];
+playerView.delegate = self;
+[playerView loadVideoWithId:@"<#the_video_id_you_want_to_play#>"];
 ```
-## Support
-Please contact to [StraaS.io](https://straas.io/)
+The `delegate` property in [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) will send basic playback event which defined in [`STSPlayerPlaybackEventDelegate`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Protocols/STSPlayerPlaybackEventDelegate.html). [`STSSDKPlayerViewDelegate`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Protocols/STSSDKPlayerViewDelegate.html) is also needed.
+
+#### live
+You can call the method `loadLiveWithId:` in [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html)  to play a live. For example:
+```objC
+STSSDKPlayerView * playerView = [STSSDKPlayerView new];
+playerView.liveEventDelegate = self;
+playerView.delegate = self;
+[playerView loadLiveWithId:@"<#the_Live_id_you_want_to_play#>"];
+```
+The `delegate` property in [STSSDKPlayerView](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) will send basic playback event which defined in [`STSPlayerPlaybackEventDelegate`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Protocols/STSPlayerPlaybackEventDelegate.html). [`STSSDKPlayerViewDelegate`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Protocols/STSSDKPlayerViewDelegate.html) also needed.
+
+The [`liveEventDelegate`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Protocols/liveEventDelegate.html) property in [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) will send several callback event let you easily catch the live related event and do something needed when callback receive.
+
+#### playlist
+You can call the method `loadPlaylistWithId:` in [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) to play a playlist. For example:
+```objC
+STSSDKPlayerView * playerView = [STSSDKPlayerView new];
+playerView.playlistEventDelegate = self;
+playerView.delegate = self;
+[playerView loadLiveWithId:@"<#the_playlist_id_you_want_to_play#>"];
+```
+The `delegate` property in [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) will send basic playback event which defined in [`STSPlayerPlaybackEventDelegate`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Protocols/STSPlayerPlaybackEventDelegate.html). [`STSSDKPlayerViewDelegate`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Protocols/STSSDKPlayerViewDelegate.html) is also needed.
+
+The [`playlistEventDelegate`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Protocols/playlistEventDelegate.html) property in [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) will send several callback event let you easily catch the playlist related event and do something needed when callback receive.
+
+## Retrieve Media data
+[`STSCMSManager`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSCMSManager.html) provides several methods to get the CMS resources you want. You don't have to worry about the tedious works like Json mapping or http connection, since we've done all the things in [`STSCMSManager`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSCMSManager.html).
+You should no need to get one video, playlist, live by STSCMSManager, since [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) will help you get the resources. You may go to the [last Chapter](https://github.com/StraaS/StraaS-iOS-sdk/wiki/#Play_a_stream) to see the details.
+
+To get video list, you may call
+```objC
+[[STSCMSManager sharedManager] getVideoListWithPage:<#(NSUInteger)#>
+                                            success:<#^(NSArray<STSLive *> * _Nonnull, STSPagination * _Nonnull)success#>
+                                            failure:<#^(NSError * _Nonnull)failure#>];
+```
+
+To get live list, you may call
+```objC
+[[STSCMSManager sharedManager] getLiveListWithPage:<#(NSUInteger)#>
+                                           success:<#^(NSArray<STSLive *> * _Nonnull, STSPagination * _Nonnull)success#>
+                                           failure:<#^(NSError * _Nonnull)failure#>];
+```
+
+To get playlist list, you may call
+```objC
+[[STSCMSManager sharedManager] getPlaylistsWithPage:<#(NSUInteger)#>
+                                            success:<#^(NSArray<STSPlaylist *> * _Nonnull, STSPagination * _Nonnull)success#>
+                                            failure:<#^(NSError * _Nonnull)failure#>];
+```
+
+## Custom UI
+Although we have implement the basic playerView UI for the general use case, you may still want to make some customizations.
+StraaSPlayerSDK provides ways to fulfill your wishes too!
+
+Here is the ways you can do.
+
+1. change the `subviewLayoutConstraints`
+
+  In every UIView subclass from StraaSPlayerSDK provides the `subviewLayoutConstraints` to let you change the default subview's layout constraint. You may change the layout position logic by replacing the origin constraints.
+2. set `canShowSomething` to NO
+
+  This is a convenient way to make the UIView you don't need to be hide. For example, if you don't want to see `playbackTimelineView` on the `STSSDKPlayerControlView`, you may set
+  ```objC
+  STSSDKPlayerView * playerView = [STSSDKPlayerView new];
+  playerView.playerControlView.canShowPlaybackTimelineView = NO;
+  ```
+  Then the `playbackTimelineView` will be hide and you will not see `playbackTimelineView` on the `playerView` unless you set canShowPlaybackTimelineView back to YES.
+  ```objC
+  playerView.playerControlView.canShowPlaybackTimelineView = YES;
+  ```
+  Then the `playbackTimelineView` would be showed again!
