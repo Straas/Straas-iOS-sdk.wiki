@@ -4,7 +4,7 @@ StraaS iOS Messaging UI is built on [StraaS-iOS-sdk/Examples](https://github.com
 
 ## Use ChatRoom as Messaging UI
 
-** Be sure to [fill up our SDK credential](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Credential#configure-your-application).** and read [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Messaging-Installation)
+**Be sure to [fill up our SDK credential](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Credential#configure-your-application) and read [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Messaging-Installation).**
 
 
 1. Replace JWT & chatRoomName by your business logic in ChatViewController.m class.
