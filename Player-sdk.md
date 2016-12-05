@@ -16,7 +16,7 @@ Add following lines to your *Podfile*:
 **Be sure to [fill up SDK Authentication](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application).**
 
 ## Initialization
-After successfully configured application, it means you can Retrieve media via [`STSCMSManager`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSCMSManager.html)  and play media via `STSSDKPlayerView` as guest. To configure member, here(https://github.com/StraaS/StraaS-iOS-sdk/wiki/Playser-sdk#configure_member).
+After successfully configured application, it means you can Retrieve media via [`STSCMSManager`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSCMSManager.html)  and play media via [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) as guest. To configure member, refer to [here](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#configure-member).
 To Initialize a `STSSDKPlayerView`, you can use either code or nib to do this just like any other UIView class.
 Create from code:
 ```objc
@@ -79,7 +79,7 @@ The [`playlistEventDelegate`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlay
 
 ## Retrieve Media data
 [`STSCMSManager`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSCMSManager.html) provides several methods to get the CMS resources you want. You don't have to worry about the tedious works like Json mapping or http connection, since we've done all the things in [`STSCMSManager`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSCMSManager.html).
-You should no need to get one video, playlist, live by STSCMSManager, since [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) will help you get the resources. You may go to the [last Chapter](https://github.com/StraaS/StraaS-iOS-sdk/wiki/#Play_a_stream) to see the details.
+You should no need to get one video, playlist, live by STSCMSManager, since [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) will help you get the resources. You may go to the [last Chapter](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#play-a-stream) to see the details.
 
 To get video list, you may call
 ```objC
