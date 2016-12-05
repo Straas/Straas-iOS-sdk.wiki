@@ -1,4 +1,4 @@
-<img src="StraaS-logo.png">
+<img src="https://straas.io/wp-content/uploads/2016/10/StraaS-logo_landscape.png">
 
 This wiki guides you to use StraaS iOS SDK.
 
