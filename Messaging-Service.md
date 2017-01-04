@@ -152,3 +152,62 @@ if ([manager cooldownForChatroom:self.chat] == 0) {
     // new message arrived
 }
 ```
+#### Data channel
+Data channel is a feature to distinguish sending normal message and custom data. You may use data channel to send custom data and custom your own feature.
+
+##### Connect with data channel
+You should set `connectionOptions` with `STSChatroomConnectionWithDataChannel` or data channel would not be enabled and will not be able to enable unless you reconnect to the chatroom with this connectionOptions.
+
+``` objc
+//You should ensure the data channel has been created by your server or chatroom owner. 
+//Connection would not succeed unless the user has the privilege to create or the data channel is already existing.
+[manager connectToChatroom:chatroomName JWT:JWT options:STSChatroomConnectionWithDataChannel eventDelegate:self];
+
+//iOS Messaging SDK would auto create data channel only when the user's member ID is the chatroomName, and connect options is personal chat.
+//This situation would like the following example:
+//JWT should come from the user whose member ID is equal to chatroomName.
+[manager connectToChatroom:chatroomName JWT:JWT options:STSChatroomConnectionWithDataChannel|STSChatroomConnectionIsPersonalChat eventDelegate:self];
+```
+
+After receive `chatroomConnected:`, the chatroom is successful to connect with data channel.
+Otherwise, `chatroom:failToConnect:` would be called.
+
+##### Use data channel
+After connect to data channel, we provide two method to send custom data.
+
+You can send aggregated data by calling `sendAggregatedData:chatroom:success:failure:`
+
+```objc
+[manager sendAggregatedData:@"Apple" chatroom:self.chat success:^{
+    //Aggregated data sent successfully.
+} failure:^(NSError * _Nonnull error) {
+    //Aggregated data sent unsuccessfully.
+}];
+
+// STSChatManager would notify delegate `chatroom:messageAdded:` if aggregated data sent successfully.
+- (void)chatroom:(STSChat *)chatroom aggregatedDataAdded:(NSDictionary *)aggregatedData {
+  //aggregateData would be something like @{@"key":@"Apple", @"n": @"1"}
+}
+```
+
+You can send rawData by calling `sendRawData:chatroom:success:failure:`
+
+``` objc
+[self.manager sendRawData:@{@"StraaS":@"is your choice",
+                            @"I have a pen": @"I have an apple",
+                            @"array": @[@"ab", @"cd"]}
+                 chatroom:self.chat 
+  success:^{
+    //raw data sent successfully.
+} failure:^(NSError * _Nonnull error) {
+    //raw data sent unsuccessfully.
+}];
+
+// STSChatManager would notify delegate `chatroom:rawDataAdded:` if raw data sent successfully.
+- (void)chatroom:(STSChat *)chatroom rawDataAdded:(id)rawData {
+  //raw data would just like the raw data you sent.
+  //rawData is eqaul to @{@"StraaS":@"is your choice",
+  //                      @"I have a pen": @"I have an apple",
+  //                      @"array": @[@"ab", @"cd"}
+}
+```
