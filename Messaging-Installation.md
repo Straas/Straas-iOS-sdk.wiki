@@ -50,7 +50,7 @@ We also provides [ChatRoom](https://github.com/StraaS/StraaS-iOS-sdk/tree/master
 <img src="embedded_binary.png" width="720">
 
 
-## Integrate ChatRoom as message UI
+## Integrate Chatroom as message UI
 
 To integrate our Message UI example, we suggest to use  [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) to make our UI example as a vendor. This can not only keep you tracking our latest UI update but also make you customized your own UI version.
 
