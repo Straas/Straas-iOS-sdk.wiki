@@ -1,31 +1,34 @@
 ## Overview
 
-StraaS iOS Messaging UI is built on [StraaS-iOS-sdk/Examples](https://github.com/StraaS/StraaS-iOS-sdk/tree/master/Examples). We made Messaging UI by using [SlackTextViewController](https://github.com/slackhq/SlackTextViewController) and [SDWebImage](https://github.com/rs/SDWebImage) to establish a ChatRoom UI.
+StraaS iOS Messaging UI is built on [StraaS-iOS-sdk/Examples](https://github.com/StraaS/StraaS-iOS-sdk/tree/master/Examples). We made Messaging UI by using [SlackTextViewController](https://github.com/slackhq/SlackTextViewController) and [SDWebImage](https://github.com/rs/SDWebImage) to establish StraaS Chatroom UI.
 
-## Use ChatRoom as Messaging UI
+## Use Chatroom as Messaging UI
 
 **Be sure to [fill up our SDK credential](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Credential#configure-your-application) and read [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Messaging-Installation#integrate-chatroom-as-message-ui).**
 
 
-1. Replace JWT & chatRoomName by your business logic in ChatViewController.m class.
-
+1. set JWT & chatroomName and connectionOptions by your business logic when new a ChatStickerViewController object.
 2. present ChatStickerViewController
 
-  If you use `UINavigationController` to enter example ChatRoom, the code may seem like
+  If you use `UINavigationController` to enter example Chatroom, the code may seem like
 
-```
-  - (void)eventToEnterChatRoom {
-    ChatStickerViewController * messageViewController = [ChatStickerViewController new];
-    [self.navigationController pushViewController:messageViewController animated:YES];
+```objc
+    - (void)eventToEnterChatroom {
+    ChatStickerViewController * chatStickerViewController =
+    [ChatStickerViewController chatStickerViewControllerWithJWT:self.JWT
+                                                   chatroomName:self.chatroomName
+                                              connectionOptions:self.connectionOptions];
+
+    [self.navigationController pushViewController:chatStickerViewController animated:YES];
   }
 ```
-then you will enter ChatStickerViewController with your JWT & chatRoomName!
+then you will enter ChatStickerViewController with your JWT & chatroomName and connectionOptions!
 
 #### Custom Messaging UI
 
-Since iOS ChatRoom UI is open source, you can do whatever you want to customize your message UI.
+Since iOS Chatroom UI is open source, you can do whatever you want to customize your message UI.
 
-You may get more informations about how to customize on [SlackTextViewController](https://github.com/slackhq/SlackTextViewController) since we use this library as base to build our ChatRoom UI.
+You may get more informations about how to customize on [SlackTextViewController](https://github.com/slackhq/SlackTextViewController) since we use this library as base to build our Chatroom UI.
 
 #### Update to latest message UI
 If you've forked our repository, it is free to do any customized change about your own message UI. To keep updated, you just need to pull our StraaS-iOS-sdk master branch to your forked one. After solving some conflicts, you can enjoy the latest version of message UI with your own customization.
