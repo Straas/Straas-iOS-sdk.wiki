@@ -86,7 +86,7 @@ STSChatroomConnectionOptions connectionOptions;
 
 ``` objc
 NSArray * usersInChat;
-[manager getUsersForChatroom:self.chat success:^(NSArray<STSChatUser *> * users) {
+[manager getUsersForChatroom:self.chat userType:STSGetUsersTypeOnlineUsers success:^(NSArray<STSChatUser *> * users) {
     usersInChat = users;
 } failure:^(NSError * error) {
     // error handling
