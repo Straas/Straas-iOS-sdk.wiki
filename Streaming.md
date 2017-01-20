@@ -16,11 +16,11 @@ Then run pod install in command line.
 
 ## Getting Started
 
+**Note: Before using the SDK, you need to [configuration your application](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration) first.**
+
 ### Permission
 
 StraaS Streaming SDK needs the permission of the camera and the microphone. You must add the **NSCameraUsageDescription** and **NSMicrophoneUsageDescription** key in your app's Info.plist to access the device's camera in iOS 10.0 and later.
-
-**Be sure to [fill up our SDK credential](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Credential#configure-your-application) too.**
 
 ### Initialize
 After successfully configured application, create an STSStreamingManager instance directly.
@@ -57,11 +57,19 @@ After successfully preparing , you will be able to start your stream.
 NSString *title = @"The title of the live event";
 NSString *synopsis = @"The synopsis of the live event";
 NSString *JWT = @"The member token you get from sever."
-[streamingManager startStreamingWithJWT:JWT
-                                  title:title
-                               synopsis:synopsis
-                                 listed:YES
-                         reuseLiveEvent:YES];
+NSString *title = self.titleInput.text;
+
+STSStreamingLiveEventConfig * confguration =
+[STSStreamingLiveEventConfig liveEventConfigWithTitle:title listed:YES];
+confguration.synopsis = synopsis;
+// Set the live event category.
+// confguration.categoryId = <#CATEGORY_ID_OF_LIVE_EVET#>
+// Set the tags of the live event.
+// confguration.tags = @[@"<#ANY_TAGS#>"];
+
+[self.streamingManager startStreamingWithJWT:self.JWT
+                                confguration:confguration
+                              reuseLiveEvent:reuseLiveEvent];
 ```
 
 *JWT* is the broadcaster's member token. Each logged-in StraaS member has a JWT as user indentity.
