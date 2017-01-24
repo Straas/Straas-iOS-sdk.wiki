@@ -75,7 +75,7 @@ Here is the examples
 ... and so on ...
 ```
 Also, we use STSChat object as input parameter instead of chatroomName to call the methods in STSChatManager.
-You may use `chatForChatroomName:isPersonalChat:` method to get the chat object
+You may use `chatForChatroomName:isPersonalChat:` method to get the chat object.
 For example:
 ```objC
 // get chat object from STSChatManger
