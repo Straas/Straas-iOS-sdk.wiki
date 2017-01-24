@@ -22,7 +22,7 @@ For example:
 The first thing you may notice is that original naming `chatRoom` is no longer used. We use `chatroom` after version 0.8.0.
 So, If you have used version 0.8.0 before, make sure you change all of the [`STSChatEventDelegate`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Protocols/STSChatEventDelegate.html) method to fit our new version or the outdated delegate would not be called anymore! 
 
-The second thing is we are no longer using NSString `chatRoomName` to notify which chatroom send the callback. We sent the STSChat object directly to let you now which chatroom send the `STSChatEventDelegate` callback! The new design would make you easily to make your feature since you're no longer to use chatroomName to find the STSChat object. You can use the chat object directly. 
+The second thing is we are no longer using NSString `chatRoomName` to notify which chatroom send the callback. We sent the STSChat object directly to let you know which chatroom send the `STSChatEventDelegate` callback! The new design would make you easily to make your feature since you're no longer to use chatroomName to find the STSChat object. You can use the chat object directly. 
 
 For exmaple:
 ```Objc
