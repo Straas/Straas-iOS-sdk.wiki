@@ -1,5 +1,5 @@
 ## Overview
-StraaS Streaming SDK provides a easy way to establish a Real-Time streaming to StraaS!
+StraaS Streaming SDK provides an easy way to establish a Real-Time streaming to StraaS!
 
 ## Installation
 **Requires Swift 3/Xcode 8.x** or later.
@@ -12,7 +12,7 @@ Add following lines to your *Podfile*:
 pod 'StraaS-iOS-SDK/Streaming'
 ```
 
-Then run pod install in command line.
+Then run pod install in the command line.
 
 ## Getting Started
 
@@ -26,40 +26,88 @@ StraaS Streaming SDK needs the permission of the camera and the microphone. You 
 After successfully configured application, create an STSStreamingManager instance directly.
 
 ``` objc
-STSStreamingManager *streamingManager = [STSStreamingManager new];
+NSString * JWT;
+STSStreamingManager *streamingManager = [STSStreamingManager JWT];
 ```
+*JWT* is the broadcaster's member token. Each logged-in StraaS member has a JWT as user identity.
+([How to get a JWT](https://github.com/StraaS/StraaS-web-document/wiki/Authentication#get-a-member-token))
+
 STSStreamingManager instance methods execute asynchronously. Delegate method or handler block will be called when operation completed.
 
 ### Preparation
 
-After getting a streaming manager, you should call `prepareWithVideoSize:previewView:outputImageOrientation:success:failure:` to put configuration
+After getting a streaming manager, you should call [`prepareWithPreviewView:configuration:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK/Classes/STSStreamingManager.html#/c:objc(cs)STSStreamingManager(im)prepareWithPreviewView:configuration:success:failure:) method to put configuration
 in the streaming manager before starting to stream.
 
 ``` objc
 UIView *yourPreviewView = [UIView view];
+
 UIInterfaceOrientation theOrientationYouWant = UIDeviceOrientationPortrait;
-[streamingManager prepareWithVideoSize:CGSizeMake(kSTSStreamingVideoWidth, kSTSStreamingVideoHeight)
-                           previewView:yourPreviewView
-                outputImageOrientation:theOrientationYouWant
-                               success:^{
-                                   // If success, the streaming manager is ready to stream.
-                               } failure:^(NSError * error) {
-                                   NSLog(@"Error: %@", error);
-                               }];
+STSStreamingPrepareConfig * configuration = [STSStreamingPrepareConfig new];
+config.outputImageOrientation = theOrientationYouWant;
+config.targetOutputSize = CGSizeMake(kSTSStreamingVideoWidth, kSTSStreamingVideoHeight);
+[self.streamingManager prepareWithPreviewView:self.previewView
+                                configuration:configuration
+                                      success:^(CGSize outputVideoSize){
+                                      }
+                                      failure:^(NSError * error) {
+                                      }];
 ```
 
 previewView is a UIView where you want to preview the live stream.
 
+If you do not want to set outputSize directly, you can set `fitAllCamera` and `maxResolution` instead. The streaming manager will auto calculate the output size according to the aspect ratio of the preview view and these parameters.
+``` objc
+UIView *yourPreviewView = [UIView view];
+
+UIInterfaceOrientation theOrientationYouWant = UIDeviceOrientationPortrait;
+STSStreamingPrepareConfig * configuration = [STSStreamingPrepareConfig new];
+config.fitAllCamera = YES;
+config.maxResolution = STSStreamingResolution720p;
+config.targetOutputSize = CGSizeMake(kSTSStreamingVideoWidth, kSTSStreamingVideoHeight);
+[self.streamingManager prepareWithPreviewView:yourPreviewView
+                                configuration:configuration
+                                      success:^(CGSize outputVideoSize){
+                                      }
+                                      failure:^(NSError * error) {
+                                      }];
+```
+
 ### Start streaming
 
-After successfully preparing , you will be able to start your stream.
+After successfully preparing, you will be able to start your stream.
+
+#### One-Step Flow
+
+``` objc
+NSString *title = @"The title of the live event";
+NSString *synopsis = @"The synopsis of the live event";
+NSString *JWT = @"The member token you get from the server."
+NSString *title = self.titleInput.text;
+
+STSStreamingLiveEventConfig * configuration =
+[STSStreamingLiveEventConfig liveEventConfigWithTitle:title listed:YES];
+confguration.synopsis = synopsis;
+// Set the live event category.
+// confguration.categoryId = <#CATEGORY_ID_OF_LIVE_EVET#>
+// Set the tags of the live event.
+// confguration.tags = @[@"<#ANY_TAGS#>"];
+[self.streamingManager startStreamingWithConfguration:configuration success:^(NSString * liveId) {
+} failure:^(NSError * error, NSString * liveId){
+}];
+```
+
+#### Two-Step Flow
+
+If you need to get the live event id before streaming starts, you can create a live by calling [`createLiveEventConfguration:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK/Classes/STSStreamingManager.html#/c:objc(cs)STSStreamingManager(im)createLiveEventConfguration:success:failure:) method first.
+
 ``` objc
 NSString *title = @"The title of the live event";
 NSString *synopsis = @"The synopsis of the live event";
 NSString *JWT = @"The member token you get from sever."
 NSString *title = self.titleInput.text;
 
-STSStreamingLiveEventConfig * confguration =
+STSStreamingLiveEventConfig * configuration =
 [STSStreamingLiveEventConfig liveEventConfigWithTitle:title listed:YES];
 confguration.synopsis = synopsis;
 // Set the live event category.
@@ -67,19 +115,26 @@ confguration.synopsis = synopsis;
 // Set the tags of the live event.
 // confguration.tags = @[@"<#ANY_TAGS#>"];
 
-[self.streamingManager startStreamingWithJWT:self.JWT
-                                confguration:confguration
-                              reuseLiveEvent:reuseLiveEvent];
+[self.streamingManager createLiveEventConfguration:configuration success:^(NSString * liveId) {
+} failure:^(NSError * error, NSString * liveId){
+}];
 ```
+Then start streaming by calling [`startStreamingWithliveId:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK/Classes/STSStreamingManager.html#/c:objc(cs)STSStreamingManager(im)startStreamingWithliveId:success:failure:) method.
 
-*JWT* is the broadcaster's member token. Each logged-in StraaS member has a JWT as user indentity.
-([How to get a JWT](https://github.com/StraaS/StraaS-web-document/wiki/Authentication#get-a-member-token))
+```objc
+NSString * liveId; //The liveId you get from the success block of `createLiveEventConfguration:success:failure:`.
+[self.streamingManager startStreamingWithliveId:liveId success:^ {
+} failure:^(NSError * error){
+}];
+```
 ### Stop streaming
 
 You can call `stopStreaming` to stop streaming and preview.
 
 ``` objc
-[streamingManager stopStreaming];
+[streamingManager stopStreamingWithSuccess:^(NSString * liveId) {
+} failure:^(NSError * error, NSString * liveId) {
+}];
 ```
 
 See [API Document](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK) for more details.
