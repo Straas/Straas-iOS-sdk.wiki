@@ -175,7 +175,7 @@ Otherwise, `chatroom:failToConnect:` would be called.
 ##### Use data channel
 After connect to data channel, we provide two method to send custom data.
 
-You can send aggregated data by calling `sendAggregatedData:chatroom:success:failure:`
+You can send aggregated data by calling [`sendAggregatedData:chatroom:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Classes/STSChatManager.html#/c:objc(cs)STSChatManager(im)sendAggregatedDataWithKey:chatroom:success:failure:).
 
 ```objc
 [manager sendAggregatedData:@"Apple" chatroom:self.chat success:^{
@@ -185,12 +185,12 @@ You can send aggregated data by calling `sendAggregatedData:chatroom:success:fai
 }];
 
 // STSChatManager would notify delegate `chatroom:messageAdded:` if aggregated data sent successfully.
-- (void)chatroom:(STSChat *)chatroom aggregatedDataAdded:(NSDictionary *)aggregatedData {
-  //aggregateData would be something like @{@"key":@"Apple", @"n": @"1"}
+- (void)chatroom:(STSChat *)chatroom aggregatedDataAdded:(NSArray<STSAggregatedData *> *)aggregatedData {
+  //aggregateData would an array of STSAggregatedData objects.
 }
 ```
 
-You can send rawData by calling `sendRawData:chatroom:success:failure:`
+You can send rawData by calling [`sendRawData:chatroom:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Classes/STSChatManager.html#/c:objc(cs)STSChatManager(im)sendRawData:chatroom:success:failure:).
 
 ``` objc
 [self.manager sendRawData:@{@"StraaS":@"is your choice",
@@ -204,10 +204,7 @@ You can send rawData by calling `sendRawData:chatroom:success:failure:`
 }];
 
 // STSChatManager would notify delegate `chatroom:rawDataAdded:` if raw data sent successfully.
-- (void)chatroom:(STSChat *)chatroom rawDataAdded:(id)rawData {
-  //raw data would just like the raw data you sent.
-  //rawData is eqaul to @{@"StraaS":@"is your choice",
-  //                      @"I have a pen": @"I have an apple",
-  //                      @"array": @[@"ab", @"cd"}
+- (void)chatroom:(STSChat *)chatroom rawDataAdded:(STSChatMessage *)rawData {
+  //The value property of `rawData` would just like the raw data you sent.
 }
 ```
