@@ -19,7 +19,7 @@ You may use our default messaging UI by make an instance viewController directly
 ```
 Only needs this two lines of code would return you an StraaS messaging UI with the chat you want to connect.
 
-You may do more customize by subclass our messaging UI default class `ChatViewController` or `ChatStickerExampleViewController`. By subclassing, you may do extra task when a callback or function is being called, you may refer our `ChatStickerExampleViewController` and `ChatExampleViewController` viewController to see how to fulfill your needs by this feature.
+You may do more customize by subclass our messaging UI default class [`ChatViewController`](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatRoom/ChatViewController.h) or [`ChatStickerViewController`](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatRoom/ChatStickerViewController.h). By subclassing, you may do extra task when a callback or function is being called, you may refer our [`ChatStickerExampleViewController`](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatStickerExampleViewController.h) and [`ChatExampleViewController`](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatExampleViewController.h) viewController to see how to fulfill your needs by this feature.
 
 ####Before 0.9.0-UI version.
 1. set JWT & chatroomName and connectionOptions by your business logic when new a ChatStickerViewController object.
