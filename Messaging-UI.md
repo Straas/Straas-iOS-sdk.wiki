@@ -19,7 +19,22 @@ You may use our default messaging UI by make an instance viewController directly
 ```
 Only needs this two lines of code would return you an StraaS messaging UI with the chat you want to connect.
 
-You may do more customize by subclass our messaging UI default class [`ChatViewController`](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatRoom/ChatViewController.h) or [`ChatStickerViewController`](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatRoom/ChatStickerViewController.h). By subclassing, you may do extra task when a callback or function is being called, you may refer our [`ChatStickerExampleViewController`](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatStickerExampleViewController.h) and [`ChatExampleViewController`](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatExampleViewController.h) viewController to see how to fulfill your needs by this feature.
+You can make some basic customizations by set the property of `ChatViewConntroller` and its super class SlackTextViewController. For example:
+```Objc
+//Change the textInputButtonImage
+ChatViewController * viewController = [ChatViewController new];
+viewController.textInputButtonImage = [UIImage imageNamed:<#name#>];
+
+//Change the stickerViewShowingHeight
+ChatStickerViewController * viewController = [ChatStickerViewController new];
+viewController.stickerViewShowingHeight = 100;
+```
+Since ChatViewController is subclass of `SLKTextViewController`, you may change its property to customize too!
+For more infomation, refer to [`SlackTextViewController`](https://github.com/slackhq/SlackTextViewController).
+
+You may do more customize by subclassing our messaging UI default class [`ChatViewController`](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatRoom/ChatViewController.h) or [`ChatStickerViewController`](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatRoom/ChatStickerViewController.h). By subclassing, you may do extra task when a callback or function is being called. 
+
+For more information, you may refer our [`ChatStickerExampleViewController`](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatStickerExampleViewController.h) and [`ChatExampleViewController`](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatExampleViewController.h) viewController to see how to fulfill your needs by this feature.
 
 ####Before 0.9.0-UI version.
 1. set JWT & chatroomName and connectionOptions by your business logic when new a ChatStickerViewController object.
