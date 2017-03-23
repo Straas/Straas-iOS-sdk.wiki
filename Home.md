@@ -20,7 +20,7 @@ StraaS iOS Frameworks:
 
   Provides an easy way to establish a Real-Time streaming to StraaS!
 
-If you need the sdks in other platforms:
+If you need the sdks of other platforms:
 * [StraaS-web-document](https://github.com/StraaS/StraaS-web-document/wiki)
 * [StraaS-android-sdk](https://github.com/StraaS/StraaS-android-sdk-sample)
 * [StraaS-web-messaging](https://github.com/StraaS/StraaS-web-messaging)
