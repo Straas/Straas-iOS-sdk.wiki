@@ -1,4 +1,4 @@
-<img src="https://straas.io/wp-content/uploads/2016/10/StraaS-logo_landscape.png">
+<img src="https://event.livehouse.in/straas.io/admintool/images/logo.svg" width="300">
 
 This wiki guides you to use StraaS iOS SDK.
 
@@ -19,3 +19,8 @@ StraaS iOS Frameworks:
 - **[StraaSStreamingSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK/)**
 
   Provides an easy way to establish a Real-Time streaming to StraaS!
+
+If you need the sdks in other platforms:
+* [StraaS-web-document](https://github.com/StraaS/StraaS-web-document/wiki)
+* [StraaS-android-sdk](https://github.com/StraaS/StraaS-android-sdk-sample)
+* [StraaS-web-messaging](https://github.com/StraaS/StraaS-web-messaging)
