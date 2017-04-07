@@ -5,7 +5,9 @@ StraaS iOS Messaging UI is built on [StraaS-iOS-sdk/Examples](https://github.com
 ## Use Chatroom as Messaging UI
 
 **Be sure to [fill up our SDK credential](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application) and read [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Messaging-Installation#integrate-chatroom-as-message-ui).**
+
 ####After 0.9.0-UI version.
+
 You may use our default messaging UI by make an instance viewController directly. For example, if you want to make a default chatroom UI . You just need the following code 
 ```ObjC
     //with sticker input view
