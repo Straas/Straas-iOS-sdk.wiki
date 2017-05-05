@@ -125,3 +125,18 @@ Here is the ways you can do.
   playerView.playerControlView.canShowPlaybackTimelineView = YES;
   ```
   Then the `playbackTimelineView` would be showed again!
+
+
+## Play a Stream In The Background
+
+By default, when the app goes to the background, or the device is locked, iOS will pause any media that is playing. If you want to change this behavior, you should take the following steps:
+
+1. Declaring the app plays audible content in the background.
+
+  In Xcode 8, select a target, then under **Capabilities > Background Modes**, enable "Audio, Airplay, and Picture in Picture".
+
+  <img src="background_mode.png" width="80%">
+
+2. Set [`allowsPlayingInBackground`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html#/c:objc(cs)STSSDKPlayerView(py)allowsPlayingInBackground) property of the `STSSDKPlayerView` to `YES` (The default value is `NO`).
+
+3. If you want to let the app users to control the playback on the lock screen and in the control center when the player is playing a media, set [`remoteControlEnabled`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html#/c:objc(cs)STSSDKPlayerView(py)remoteControlEnabled) property of the `STSSDKPlayerView` to `YES` (The default value is `NO`).
