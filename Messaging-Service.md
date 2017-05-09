@@ -30,7 +30,7 @@ NSString * chatroomName; // The chatroomName you want to connect.
 STSChatroomConnectionOptions connectionOptions; // The connectionOptions you want to connect.
 // and then set JWT & chatroomName & connectionOptions before connect to chat room
 ```
-Before calling other messaging API, you should connect to a chatroom or other api would return [`STSMSGErrorCodeChannelNotConnected`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Enums/STSMSGErrorCode.html#/c:@E@STSMSGErrorCode@STSMSGErrorCodeChannelNotConnected) error.
+Before calling other messaging API, you **should** connect to a chatroom or other api would return [`STSMSGErrorCodeChannelNotConnected`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Enums/STSMSGErrorCode.html#/c:@E@STSMSGErrorCode@STSMSGErrorCodeChannelNotConnected) error.
 ``` objc
 [manager connectToChatroom:chatroomName JWT:JWT options:self.connectionOptions eventDelegate:self];
 
