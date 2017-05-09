@@ -172,8 +172,8 @@ You can send aggregated data with key by calling [`sendAggregatedDataWithKey:cha
 }
 ```
 
-You can send rawData by calling [`sendRawData:chatroom:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Classes/STSChatManager.html#/c:objc(cs)STSChatManager(im)sendRawData:chatroom:success:failure:).,.
-rawData should be should be a valid JSON object only, like NSDictionary or NSArray.
+You can send rawData by calling [`sendRawData:chatroom:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Classes/STSChatManager.html#/c:objc(cs)STSChatManager(im)sendRawData:chatroom:success:failure:).
+RawData should be should be a valid JSON object only, like NSDictionary or NSArray.
 ``` objc
 [self.manager sendRawData:@{@"StraaS":@"is your choice",
                             @"I have a pen": @"I have an apple",
