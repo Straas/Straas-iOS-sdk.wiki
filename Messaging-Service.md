@@ -23,14 +23,14 @@ StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Se
   - Messaing Service also supports guest user, just use an empty string as `JWT`.
 
 #### Join Chatroom
-
+To connect to a chatroom, we needs to know the following properties.
 ``` objc
-NSString * JWT;
-NSString * chatroomName;
-STSChatroomConnectionOptions connectionOptions;
+NSString * JWT; //To identify user identity, @"" means you will connect to a chatroom with Guest identity. 
+NSString * chatroomName; // The chatroomName you want to connect.
+STSChatroomConnectionOptions connectionOptions; // The connectionOptions you want to connect.
 // and then set JWT & chatroomName & connectionOptions before connect to chat room
 ```
-
+Before calling other messaging API, you should connect to a chatroom or other api would return ChatroomNotConnect error.
 ``` objc
 [manager connectToChatroom:chatroomName JWT:JWT options:self.connectionOptions eventDelegate:self];
 
@@ -155,30 +155,12 @@ if ([manager cooldownForChatroom:self.chat] == 0) {
 #### Data channel
 Data channel is a feature to distinguish sending normal message and custom data. You may use data channel to send custom data and custom your own feature.
 
-##### Connect with data channel
-You should set `connectionOptions` with `STSChatroomConnectionWithDataChannel` or data channel would not be enabled and will not be able to enable unless you reconnect to the chatroom with this connectionOptions.
+We provide two methods to send custom data.
 
-``` objc
-//You should ensure the data channel has been created by your server or chatroom owner. 
-//Connection would not succeed unless the user has the privilege to create or the data channel is already existing.
-[manager connectToChatroom:chatroomName JWT:JWT options:STSChatroomConnectionWithDataChannel eventDelegate:self];
-
-//iOS Messaging SDK would auto create data channel only when the user's member ID is the chatroomName, and connect options is personal chat.
-//This situation would like the following example:
-//JWT should come from the user whose member ID is equal to chatroomName.
-[manager connectToChatroom:chatroomName JWT:JWT options:STSChatroomConnectionWithDataChannel|STSChatroomConnectionIsPersonalChat eventDelegate:self];
-```
-
-After receive `chatroomConnected:`, the chatroom is successful to connect with data channel.
-Otherwise, `chatroom:failToConnect:` would be called.
-
-##### Use data channel
-After connect to data channel, we provide two method to send custom data.
-
-You can send aggregated data by calling [`sendAggregatedData:chatroom:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Classes/STSChatManager.html#/c:objc(cs)STSChatManager(im)sendAggregatedDataWithKey:chatroom:success:failure:).
+You can send aggregated data with key by calling [`sendAggregatedDataWithKey:chatroom:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Classes/STSChatManager.html#/c:objc(cs)STSChatManager(im)sendAggregatedDataWithKey:chatroom:success:failure:). This method would aggregate your key into [`STSAggregateItems`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Classes/STSAggregatedItem.html).
 
 ```objc
-[manager sendAggregatedData:@"Apple" chatroom:self.chat success:^{
+[manager sendAggregatedDataWithKey:@"Apple" chatroom:self.chat success:^{
     //Aggregated data sent successfully.
 } failure:^(NSError * _Nonnull error) {
     //Aggregated data sent unsuccessfully.
@@ -190,8 +172,8 @@ You can send aggregated data by calling [`sendAggregatedData:chatroom:success:fa
 }
 ```
 
-You can send rawData by calling [`sendRawData:chatroom:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Classes/STSChatManager.html#/c:objc(cs)STSChatManager(im)sendRawData:chatroom:success:failure:).
-
+You can send rawData by calling [`sendRawData:chatroom:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Classes/STSChatManager.html#/c:objc(cs)STSChatManager(im)sendRawData:chatroom:success:failure:).,.
+rawData should be should be a valid JSON object only, like NSDictionary or NSArray.
 ``` objc
 [self.manager sendRawData:@{@"StraaS":@"is your choice",
                             @"I have a pen": @"I have an apple",
