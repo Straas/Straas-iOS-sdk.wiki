@@ -14,16 +14,16 @@
 - [Custom UI](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#custom-ui)
 - [Play a Stream In The Background](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#play-a-stream-in-the-background)
 
-
+## Streaming
+- [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Streaming#installation)
+- [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Streaming#getting-started)
 
 ## Messaging
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Messaging-Installation)
 - [Messaging](https://github.com/StraaS/StraaS-iOS/wiki/Messaging-Service#use-chat-room)
 - [Messaging UI](https://github.com/StraaS/StraaS-iOS/wiki/Messaging-UI)
 
-## [[Streaming]]
-- [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Streaming#installation)
-- [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Streaming#getting-started)
+
 
 ## Frameworks Documents
 - [StraaSCoreSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSCoreSDK/)
