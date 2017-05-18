@@ -153,9 +153,9 @@ if ([manager cooldownForChatroom:self.chat] == 0) {
 }
 ```
 #### Data channel
-Data channel is a feature to distinguish sending normal message and custom data. You may use data channel to send custom data and custom your own feature.
+Data channels are designed to send custom data, and to keep them separated from chat messages.
 
-We provide two methods to send custom data.
+There are two methods to send custom data:
 
 You can send aggregated data with key by calling [`sendAggregatedDataWithKey:chatroom:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Classes/STSChatManager.html#/c:objc(cs)STSChatManager(im)sendAggregatedDataWithKey:chatroom:success:failure:). This method would aggregate your key into [`STSAggregateItems`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Classes/STSAggregatedItem.html).
 
@@ -173,7 +173,7 @@ You can send aggregated data with key by calling [`sendAggregatedDataWithKey:cha
 ```
 
 You can send rawData by calling [`sendRawData:chatroom:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/Classes/STSChatManager.html#/c:objc(cs)STSChatManager(im)sendRawData:chatroom:success:failure:).
-RawData should be should be a valid JSON object only, like NSDictionary or NSArray.
+RawData should be a valid JSON object only, like NSDictionary or NSArray.
 ``` objc
 [self.manager sendRawData:@{@"StraaS":@"is your choice",
                             @"I have a pen": @"I have an apple",
