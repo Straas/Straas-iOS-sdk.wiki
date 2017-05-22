@@ -23,7 +23,7 @@ Then you will get the client id for iOS application!
 
 ## Configure your application
 
-The following part will talk about how to configure your iOS application. If you haven't get client id for iOS, ref [Get iOS client id](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#get-ios-client-id) to make one.
+The following part will talk about how to configure your iOS application. If you haven't got client id for iOS, ref [Get iOS client id](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#get-ios-client-id) to make one.
 
 After you've got an client id, add key STSSDKClientID with client id as string value to your iOS application's Info.plist.
 <img src="client_id.png" width="720">
