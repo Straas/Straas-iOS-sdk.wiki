@@ -7,7 +7,7 @@ StraaS Configuration implements authentication of developer. Only after passing 
 This chapter will show you how to initialize StraaS configuration module.
 
 ## Get iOS Client Id
-The following part is going to talk about how to create an iOS client id. If you have created client id for iOS. You may pass this part.
+The following part is going to talk about how to create an iOS client id. If you have created client id for iOS, you may pass this part.
 
 To get client id, make sure you've apply the official account from [StraaS.io](https://cms.straas.io/).
 
