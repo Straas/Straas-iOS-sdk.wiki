@@ -83,7 +83,6 @@ After successfully preparing, you will be able to start your stream.
 NSString *title = @"The title of the live event";
 NSString *synopsis = @"The synopsis of the live event";
 NSString *JWT = @"The member token you get from the server."
-NSString *title = self.titleInput.text;
 
 STSStreamingLiveEventConfig * configuration =
 [STSStreamingLiveEventConfig liveEventConfigWithTitle:title listed:YES];
@@ -105,7 +104,6 @@ If you need to get the live event id before streaming starts, you can create a l
 NSString *title = @"The title of the live event";
 NSString *synopsis = @"The synopsis of the live event";
 NSString *JWT = @"The member token you get from sever."
-NSString *title = self.titleInput.text;
 
 STSStreamingLiveEventConfig * configuration =
 [STSStreamingLiveEventConfig liveEventConfigWithTitle:title listed:YES];
