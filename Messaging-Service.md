@@ -190,3 +190,21 @@ RawData should be a valid JSON object only, like NSDictionary or NSArray.
   //The value property of `rawData` would just like the raw data you sent.
 }
 ```
+#### Pin message
+* Require v0.10.11 or later.
+``` objc
+NSString * messageId = "<#THE_ID_OF_A_MESSAGE_WHICH_BELONGS_TO_THE_CHATROOM#>";
+[manager pinMessage:messageId chatroom:self.chat success:^{
+} failure:^(NSError * error) {
+  // error handling
+}];
+```
+
+#### Unpin message
+* Require v0.10.11 or later.
+``` objc
+[manager unpinMessageFromChatroom:self.chat success:^{
+} failure:^(NSError * error) {
+  // error handling
+}];
+```
