@@ -64,6 +64,7 @@ Since Message UI example also use CocoaPods 3rd party libraries to complete a gr
       pod 'StraaS-iOS-SDK/Messaging'
       pod 'SDWebImage'
       pod 'SlackTextViewController'
+      pod 'TTTAttributedLabel'
    end
 
 ```
