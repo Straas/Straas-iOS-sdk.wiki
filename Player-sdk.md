@@ -127,7 +127,7 @@ Here is the ways you can do.
   Then the `playbackTimelineView` would be showed again!
 
 
-## Play a Stream In The Background
+## Play a Stream in the Background
 
 By default, when the app goes to the background, or the device is locked, iOS will pause any media that is playing. If you want to change this behavior, you should take the following steps:
 
