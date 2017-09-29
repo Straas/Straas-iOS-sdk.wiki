@@ -3,7 +3,7 @@
 StraaS Player SDK is a player library for iOS platform. You may use this SDK to play an CMS resource and get something resource you need from [CMS](https://cms.straas.io).
 
 ## Installation
-**Requires Swift 3/Xcode 8.x** or later.
+**Requires Swift 3.2/Xcode 9.x** or later.
 
 #### CocoaPods
 Add following lines to your *Podfile*:
