@@ -8,7 +8,7 @@ We also provides [ChatRoom](https://github.com/StraaS/StraaS-iOS-sdk/tree/master
 
 ## Install StraaSMessagingSDK
 
-**Requires Swift 3/Xcode 8.x** or later.
+**Requires Swift 3.2/Xcode 9.x** or later.
 
 #### CocoaPods
 - Suggest CocoaPods version upper than 1.1.0
