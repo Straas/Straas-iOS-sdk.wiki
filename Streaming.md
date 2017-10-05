@@ -2,7 +2,7 @@
 StraaS Streaming SDK provides an easy way to establish a Real-Time streaming to StraaS!
 
 ## Installation
-**Requires Swift 3/Xcode 8.x** or later.
+**Requires Swift 3.2/Xcode 9.x** or later.
 
 #### CocoaPods
 
