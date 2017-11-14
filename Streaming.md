@@ -27,7 +27,7 @@ After successfully configured application, create an STSStreamingManager instanc
 
 ``` objc
 NSString * JWT;
-STSStreamingManager *streamingManager = [STSStreamingManager JWT];
+STSStreamingManager *streamingManager = [STSStreamingManager streamingManagerWithJWT:JWT];
 ```
 *JWT* is the broadcaster's member token. Each logged-in StraaS member has a JWT as user identity.
 ([How to get a JWT](https://github.com/StraaS/StraaS-web-document/wiki/Authentication#get-a-member-token))
