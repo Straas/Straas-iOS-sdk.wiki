@@ -8,7 +8,7 @@ StraaS Player SDK is a player library for iOS platform. You may use this SDK to 
 #### CocoaPods
 Add following lines to your *Podfile*:
 ```ruby
-  pod 'StraaS-iOS-sdk/Player'
+  pod 'StraaS-iOS-SDK/Player'
 ```
 
 ## Getting started
