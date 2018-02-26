@@ -17,6 +17,7 @@
 ## Streaming
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Streaming#installation)
 - [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Streaming#getting-started)
+- [Live Streaming with Apple's ReplayKit](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Live-Streaming-with-Apple's-ReplayKit)
 
 ## Messaging
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Messaging-Installation)
