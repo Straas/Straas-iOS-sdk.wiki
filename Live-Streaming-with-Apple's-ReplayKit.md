@@ -165,7 +165,7 @@ The video and audio data are sent to a callback method of RPBroadcastSampleHandl
 - (void)processSampleBuffer:(CMSampleBufferRef)sampleBuffer withType:(RPSampleBufferType)sampleBufferType {
     switch (sampleBufferType) {
         case RPSampleBufferTypeVideo:
-			[[STSRKStreamer sharedInstance] pushVideoSampleBuffer:sampleBuffer];
+            [[STSRKStreamer sharedInstance] pushVideoSampleBuffer:sampleBuffer];
             break;
     }
 }
