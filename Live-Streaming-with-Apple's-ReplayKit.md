@@ -72,7 +72,7 @@ To work with StraaS SDK, you have to specify the client id by adding a new key `
  See [SDK Configuration](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration) for more details.
 
 ## Implement Broadcast UI Extension
-When an app requests for a screen broadcast, the Broadcast UI extension is first launched. In this extension, you can design your login and configuration UI. Any UI-related codes should be implemented here, because the Broadcast Upload extension is a background service without any user interface.
+When an app requests for a screen broadcast, the Broadcast UI extension is first launched. In this extension, you can design your login and configuration UI. Any UI-related codes should be implemented here because the Broadcast Upload extension is a background service without any user interface.
 
 ### Create a Live Event and Get the RTMP URL
 The primary goal of the UI extension is to get the broadcast stream's RTMP URL and then pass to the upload extension. The class `STSStreamingManager` provides several methods to achieve that goal.
@@ -126,7 +126,7 @@ In our VideoChat sample, we implemented a singleton class named STSRKStreamer wh
 
 ### Start Streaming
 
-Add the following codes in SampleHandler.m
+Add the following codes in SampleHandler.m.
 
 ```
 - (void)broadcastStartedWithSetupInfo:(NSDictionary<NSString *,NSObject *> *)setupInfo {
@@ -192,7 +192,7 @@ You can push audio data of which channel you want by calling `[[STSRKStreamer sh
 }
 ```
 
-STSRKStreamer only processes the audio data of registered channels. You can register them by specify the audio configuration before starting a broadcast.
+STSRKStreamer only processes the audio data of registered channels. You can register them by specifying the audio configuration before starting a broadcast.
 
 ```
 STSAudioConfiguration * audioConfig = [STSAudioConfiguration new];
@@ -230,7 +230,7 @@ When a live broadcast resumes, you can restart streaming by calling `[[STSRKStre
 }
 ```
 
-If you start a stream immediately after you stop it, it may fail with an error. Because once a stream stops, the server will take around 10 seconds to release related resources. STSRKStreamer has a retry feature to reconnect to server when it fails to start a stream. You can enable this feature by specifying the retryEnabled to YES when calling `startStreamingWithURL:retryEnabled:success:failure:` method.
+If you start a stream immediately after you stop it, it may fail with an error. Because once a stream stops, the server will take around 10 seconds to release related resources. STSRKStreamer has a retry feature to reconnect to server when it fails to start a stream. You can enable this feature by specifying `retryEnabled` to YES when calling `startStreamingWithURL:retryEnabled:success:failure:` method.
 
 ### Stop Streaming
 
