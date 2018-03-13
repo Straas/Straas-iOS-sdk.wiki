@@ -2,6 +2,8 @@
 
 StraaS iOS Messaging UI is built on [StraaS-iOS-sdk/Examples](https://github.com/StraaS/StraaS-iOS-sdk/tree/master/Examples). We made Messaging UI by using [SlackTextViewController](https://github.com/slackhq/SlackTextViewController) and [SDWebImage](https://github.com/rs/SDWebImage) to establish StraaS Chatroom UI.
 
+If you are using our iOS SDK sample, and it happens that you have your own language file, please copy strings that will be used in our sample from [Localizable.string(Eng)](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatRoom/en.lproj/Localizable.strings) or [Localizable.string(Zh)](https://github.com/StraaS/StraaS-iOS-sdk/blob/master/Examples/VideoChat/ChatRoom/zh-Hant.lproj/Localizable.strings) and paste on your language file. If you don't have your own language files, you can just use ours without any additional setting or change.
+
 ## Use Chatroom as Messaging UI
 
 **Be sure to [fill up our SDK credential](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application) and read [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Messaging-Installation#integrate-chatroom-as-message-ui).**
