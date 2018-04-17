@@ -5,7 +5,7 @@ StraaS Player SDK is a player library for iOS platform. You may use this SDK to 
 ## Installation
 **Requires Swift 3.2/Xcode 9.3** or later.
 
-If you need Swift 3.x/Xcode 9.2(or eariler) use the v0.14.0.
+If you need Swift 3.x/Xcode 9.2(or eariler) use the v0.13.0.
 
 #### CocoaPods
 Add following lines to your *Podfile*:
