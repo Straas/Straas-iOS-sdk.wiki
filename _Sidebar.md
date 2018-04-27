@@ -31,4 +31,4 @@
 - [StraaSPlayerSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/)
 - [StraaSMessagingSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/)
 - [StraaSStreamingSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK/)
-- [StraaSCircallSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/)
+- [StraaSCircallSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/) (Unreleased)
