@@ -25,8 +25,8 @@
 - [Messaging UI](https://github.com/StraaS/StraaS-iOS/wiki/Messaging-UI)
 
 ## Circall(Unreleased)
-- [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall-Installation)
-- [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall-getting-started)
+- [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#installation)
+- [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#getting-started)
 
 
 ## Frameworks Documents
