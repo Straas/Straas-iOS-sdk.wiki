@@ -26,7 +26,7 @@
 
 ## Circall(Unreleased)
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall-Installation)
-- [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#getting-started)
+- [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall-getting-started)
 
 
 ## Frameworks Documents
