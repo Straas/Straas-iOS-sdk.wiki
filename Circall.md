@@ -4,7 +4,7 @@ StraaS CirCall SDK provides a easy way to establish a video conferencing to Stra
 
 # Getting Started
 This shows you how to start a CirCall step by step.
-You could read [appledoc](https://github.com/StraaS/StraaS-iOS-sdk/) for more detail about the code this page mentions below.  
+You could read [StraaS CirCall guides](https://github.com/StraaS/StraaS-circall/wiki) for Circall basic concept first.
 
 ## Installation
 **Requires Swift 3.2/Xcode 9.3** or later.
