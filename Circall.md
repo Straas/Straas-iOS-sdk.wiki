@@ -16,6 +16,8 @@ Add following lines to your *Podfile*:
   pod 'StraaS-iOS-SDK/Circall'
 ```
 
+## Auth
+[Authentication](https://github.com/StraaS/StraaS-circall/wiki#authentication)
 
 ## Permission
 
