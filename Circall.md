@@ -13,6 +13,13 @@ Circall is a video conferencing API which provides the following functionalities
     - 2p: 2 publishers. 1 to 1 meeting.
 - record video on the cloud
 
+And Circall would goes through this flow:
+- [initialize]: call this to get a CircallManager instance.   
+- [prepare]: prepare you local media if you have permission granted.   
+- [connect]: connect to CirCall room.   
+- [publish]: publish your local media streaming to CirCall room.   
+- [subscribe] & CircallStream.setRenderer: subscribe and setRenderer upon onStreamAdded and onStreamSubscribed respectively to view remote subscribed stream.  
+
 When you start to use Circall, you need to setup `Auth`.
 ## Installation
 **Requires Swift 3.2/Xcode 9.3** or later.
@@ -27,13 +34,6 @@ Add following lines to your *Podfile*:
 ## Auth
 You need to get app token and circall token from [Authentication](https://github.com/StraaS/StraaS-circall/wiki#authentication).
 And then fulfill [client_id](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application) on Xcode to enable StraaS CirCall SDK.
-
-# Overview
-CircallManager.initialize: call this to get a CircallManager instance.
-CircallManager.prepare: prepare you local media if you have permission granted.
-CircallManager.connect: connect to CirCall room.
-CircallManager.publish: publish your local media streaming to CirCall room.
-CircallManager.subscribe & CircallStream.setRenderer: subscribe and setRenderer upon onStreamAdded and onStreamSubscribed respectively to view remote subscribed stream.
 
 ## Initial
 
