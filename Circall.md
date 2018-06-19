@@ -16,11 +16,11 @@ Circall is a video conferencing API which provides the following functionalities
 When you start to use Circall, you need to setup SDK with [Auth](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#auth).
 
 After you setup SDK, Circall would need to go through this flow:
-- [initialize](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#initialize): call this to get a CircallManager instance.   
-- [prepare](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#prepare): prepare you local media if you have permission granted.   
+- [initialize](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#initialize): call this to get a `STSCircallManager` instance.   
+- [prepare](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#prepare): prepare your local media if you have permission granted.   
 - [connect](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#connect): connect to CirCall room.   
-- [publish](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#publish): publish your local media streaming to CirCall room.   
-- [subscribe](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#subscribe) & CircallStream.setRenderer: subscribe and setRenderer upon onStreamAdded and onStreamSubscribed respectively to view remote subscribed stream.
+- [publish](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#publish): publish your local media streaming to CirCall room.
+- [subscribe](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#subscribe) & CircallStream set stream: subscribe and set stream upon to view remote stream.
 
 
 ## Installation
@@ -40,12 +40,12 @@ And then fulfill [client_id](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-C
 ## Initial
 
 * To get a CircallManager, you should call `[[CircallManager alloc] init]` or `[CircallManager new]`. 
-* You have to get permission of camera and microphone for CircallManager first, too.
+* You have to get the permission of camera and microphone for CircallManager first, too.
 
 
 ## Prepare
 
-* After getting a CircallManager, you can use `preapare` to put configuration in CircallManager to create a local stream that you can publish later. For users who subscribe stream only, it's not necessary to 
+* After getting a CircallManager, you can use `preapare` to put configuration in CircallManager to create a local stream that you can publish later. For users who subscribe stream only, it's not necessary to call prepare.
 
 ```objc
 STSCircallStreamConfig * streamConfig = [STSCircallStreamConfig new];
@@ -60,7 +60,7 @@ streamConfig.minVideoSize = CGSizeMake(640, 360);
 
 `STSCircallStreamConfig` is for setting max video size and mix video size while publishing or subscribing.
 
-PreviewView is the view that CircallManager will render the stream on. You can use the stream in the callback to render  on STSCircallPlayerView by setting the stream, also.
+PreviewView is the view that CircallManager will render the stream on. You can use the stream in the callback to render on STSCircallPlayerView by setting the stream, also.
 
 You can set up delegate `STSCircallManagerDelegate` to receive delegate callback from STSCircallManager, too.
 
@@ -108,4 +108,16 @@ Users in a room can subscribe published streams in the room. You may find the ne
         weakSelf.fullScreenVideoView.stream = stream;
     }];
 }
+```
+
+## Recording
+You would need the corresponding [role](https://github.com/StraaS/StraaS-circall/wiki#recording) to record self or other people's stream.
+
+```
+[self.circallManager startRecordingStream:self.fullScreenVideoView.stream success:^{
+    weakSelf.recordingState = STSCircallSingleVideoCallViewControllerRecordingStateRecording;
+} failure:^(NSError * _Nonnull error) {
+    weakSelf.recordingState = STSCircallSingleVideoCallViewControllerRecordingStateIdel;
+    [weakSelf showAlertWithTitle:@"Error" message:[NSString stringWithFormat:@"start record failed with error:%@",error]];
+}];
 ```
