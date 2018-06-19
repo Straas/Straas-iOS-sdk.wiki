@@ -1,12 +1,12 @@
 # Overview
-StraaS CirCall SDK provides a easy way to establish a video conferencing to StraaS!
+StraaS CirCall SDK provides an easy way to establish a video conferencing to StraaS!
 
 
 # Getting Started
 This shows you how to start a CirCall step by step.
 You could read [StraaS CirCall guides](https://github.com/StraaS/StraaS-circall/wiki) for Circall basic concept first.
 
-Circall is a video conferencing API which provide the following functionalities:
+Circall is a video conferencing API which provides the following functionalities:
 - different people count video conferencing
     - 2p80v: 2 publishers, 80 viewers (reference for [publisher and viewer](https://github.com/StraaS/StraaS-circall/wiki#presenterviewer) ). For interactive broadcasting use case.
     - 4p: 4 publishers. For small meetings, card games.
@@ -27,6 +27,13 @@ Add following lines to your *Podfile*:
 ## Auth
 You need to get app token and circall token from [Authentication](https://github.com/StraaS/StraaS-circall/wiki#authentication).
 And then fulfill [client_id](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application) on Xcode to enable StraaS CirCall SDK.
+
+# Overview
+CircallManager.initialize: call this to get a CircallManager instance.
+CircallManager.prepare: prepare you local media if you have permission granted.
+CircallManager.connect: connect to CirCall room.
+CircallManager.publish: publish your local media streaming to CirCall room.
+CircallManager.subscribe & CircallStream.setRenderer: subscribe and setRenderer upon onStreamAdded and onStreamSubscribed respectively to view remote subscribed stream.
 
 ## Initial
 
