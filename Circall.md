@@ -124,7 +124,7 @@ You would need the corresponding [role](https://github.com/StraaS/StraaS-circall
 }];
 ```
 
-# Configs
+## Configs
 We provide three configs for different purposes:
 
 - `STSCircallStreamConfig` allows you to specify configs for preparing local streams, it determines including front/back camera and targeting camera video size, etc.
