@@ -11,16 +11,18 @@ Circall is a video conferencing API which provides the following functionalities
     - 2p80v: 2 publishers, 80 viewers (reference for [publisher and viewer](https://github.com/StraaS/StraaS-circall/wiki#presenterviewer) ). For interactive broadcasting use case.
     - 4p: 4 publishers. For small meetings, card games.
     - 2p: 2 publishers. 1 to 1 meeting.
-- record video on the cloud
+- record video on the cloud  
 
-And Circall would goes through this flow:
+When you start to use Circall, you need to setup SDK with [Auth].
+
+After you setup SDK, Circall would need to go through this flow:
 - [initialize]: call this to get a CircallManager instance.   
 - [prepare]: prepare you local media if you have permission granted.   
 - [connect]: connect to CirCall room.   
 - [publish]: publish your local media streaming to CirCall room.   
-- [subscribe] & CircallStream.setRenderer: subscribe and setRenderer upon onStreamAdded and onStreamSubscribed respectively to view remote subscribed stream.  
+- [subscribe] & CircallStream.setRenderer: subscribe and setRenderer upon onStreamAdded and onStreamSubscribed respectively to view remote subscribed stream.
 
-When you start to use Circall, you need to setup `Auth`.
+
 ## Installation
 **Requires Swift 3.2/Xcode 9.3** or later.
 
