@@ -49,7 +49,7 @@ streamConfig.minVideoSize = CGSizeMake(640, 360);
 }];
 ```
 
-STSCircallStreamConfig is for setting max video size and mix video size while publsihing or subscribing. About STSCircallStreamConfig and its publsihing and subscribing video size logic, please reference to [STSCircallStreamConfig video size](STSCircallStreamConfig video size) .
+`STSCircallStreamConfig` is for setting max video size and mix video size while publishing or subscribing.
 
 PreviewView is the view that CircallManager will render the stream on. You can use the stream in the callback to render  on STSCircallPlayerView by setting the stream, also.
 
@@ -71,7 +71,6 @@ You would need to connect to a "room" to publish your local stream or subscribe 
 `circallToken ` is a token for accessing Circall API, you would need to get it with [Circall token API](https://cms-rc.straas.io/api/internal/docs#!/app/postApiV1AppToken) from your backend.
 
 
-
 ## Publish
 You would need corresponding [role](https://github.com/StraaS/StraaS-circall/wiki#role) to publish your stream.  
 To publish your local stream, you would need to prepare `STSCircallPublishConfig ` to set up the max video and audio bit rate.
@@ -80,22 +79,24 @@ To publish your local stream, you would need to prepare `STSCircallPublishConfig
 STSCircallPublishConfig * config = [STSCircallPublishConfig new];
 config.maxVideoBitrate = @(600000);
 config.maxAudioBitrate = @(64000);
-[self.circallManager publishWithConfig:config];
+[weakSelf.circallManager publishWithConfig:config success:^{
+    NSLog(@"publishWithConfig success");
+} failure:^(NSError * _Nonnull error) {
+    NSLog(@"publishWithConfig failure");
+}];
 ```
 
 ## Subscribe
-Users in a room can subscribe published streams in the room. You may find the new added stream from `STSCircallManagerDelegate`, and then you can subscribe it.
+Users in a room can subscribe published streams in the room. You may find the newly added stream from `STSCircallManagerDelegate`, and then you can subscribe it.
 
 ```
 - (void)circallManager:(STSCircallManager *)manager didAddStream:(STSCircallStream *)stream {
-    [manager subscribeStream:stream];
-}
-```
-
-Then you would get the stream you subscribed in this delegate callback.
-
-```
-- (void)circallManager:(STSCircallManager *)manager didSubscribeStream:(STSCircallStream *)stream {
-    // start render your stream on STSCircallPlayerView
+    __weak STSCircallSingleVideoCallViewController *weakSelf = self;
+    [manager subscribeStream:stream success:^(STSCircallStream * _Nonnull stream) {
+        weakSelf.fullScreenVideoView.stream = stream;
+    } failure:^(STSCircallStream * _Nonnull stream, NSError * _Nonnull error) {
+        weakSelf.viewControllerState = STSCircallSingleVideoCallViewControllerStateConnected;
+        weakSelf.fullScreenVideoView.stream = stream;
+    }];
 }
 ```
