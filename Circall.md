@@ -73,7 +73,7 @@ You would need to connect to a "room" to publish your local stream or subscribe 
 
 
 ## Publish
-You would need corresponding [role](https://github.com/StraaS/StraaS-circall/wiki#role) to publish your stream.
+You would need corresponding [role](https://github.com/StraaS/StraaS-circall/wiki#role) to publish your stream.  
 To publish your local stream, you would need to prepare `STSCircallPublishConfig ` to set up the max video and audio bit rate.
 
 ```
