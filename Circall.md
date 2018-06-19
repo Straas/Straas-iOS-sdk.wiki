@@ -94,9 +94,11 @@ config.maxAudioBitrate = @(64000);
     NSLog(@"publishWithConfig failure");
 }];
 ```
+`STSCircallPublishConfig` allows you to specify audio and video bitrate for your publish streaming.
+After the operation succeeds, it means you are connected with StraaS CirCall room and publishing your local stream to everyone in the same room.
 
 ## Subscribe
-Users in a room can subscribe published streams in the room. You may find the newly added stream from `STSCircallManagerDelegate`, and then you can subscribe it.
+Users in a room can subscribe published streams in the room. You may find the newly added stream from `STSCircallManagerDelegate`, and then you can subscribe to it.
 
 ```
 - (void)circallManager:(STSCircallManager *)manager didAddStream:(STSCircallStream *)stream {
@@ -121,3 +123,10 @@ You would need the corresponding [role](https://github.com/StraaS/StraaS-circall
     [weakSelf showAlertWithTitle:@"Error" message:[NSString stringWithFormat:@"start record failed with error:%@",error]];
 }];
 ```
+
+# Configs
+We provide three configs for different purposes:
+
+- `STSCircallStreamConfig` allows you to specify configs for preparing local streams, it determines including front/back camera and targeting camera video size, etc.
+- `STSCircallScalingMode` allows you to specify configs for rendering(playing) local or remote streams, it determines how video stream scaled on your renderer view, etc.
+- `STSCircallPublishConfig` allows you to specify configs for publishing the local streams, it determines max video and audio bitrate, etc.
