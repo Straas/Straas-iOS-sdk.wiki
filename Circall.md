@@ -16,11 +16,11 @@ Circall is a video conferencing API which provides the following functionalities
 When you start to use Circall, you need to setup SDK with [Auth](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#auth).
 
 After you setup SDK, Circall would need to go through this flow:
-- [initialize]: call this to get a CircallManager instance.   
-- [prepare]: prepare you local media if you have permission granted.   
-- [connect]: connect to CirCall room.   
-- [publish]: publish your local media streaming to CirCall room.   
-- [subscribe] & CircallStream.setRenderer: subscribe and setRenderer upon onStreamAdded and onStreamSubscribed respectively to view remote subscribed stream.
+- [initialize](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#initialize): call this to get a CircallManager instance.   
+- [prepare](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#prepare): prepare you local media if you have permission granted.   
+- [connect](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#connect): connect to CirCall room.   
+- [publish](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#publish): publish your local media streaming to CirCall room.   
+- [subscribe](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#subscribe) & CircallStream.setRenderer: subscribe and setRenderer upon onStreamAdded and onStreamSubscribed respectively to view remote subscribed stream.
 
 
 ## Installation
