@@ -26,7 +26,7 @@ Add following lines to your *Podfile*:
 
 ## Auth
 You need to get app token and circall token from [Authentication](https://github.com/StraaS/StraaS-circall/wiki#authentication).
-And then fulfill [client_id](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application) on Xcode to enable StraaS CirCall SDK.**
+And then fulfill [client_id](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application) on Xcode to enable StraaS CirCall SDK.
 
 ## Device Permission
 Before using CircallManager, you have to get permission of camera and microphone for CircallManager.
