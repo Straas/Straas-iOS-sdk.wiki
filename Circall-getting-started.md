@@ -34,7 +34,7 @@ streamConfig.minVideoSize = CGSizeMake(640, 360);
 }];
 ```
 
-STSCircallStreamConfig is for setting max video size and mix video size while publsihing or subscribing. About STSCircallStreamConfig and its publsihing and subscribing video size logic, please reference to [STSCircallStreamConfig video size](STSCircallStreamConfig video size).
+STSCircallStreamConfig is for setting max video size and mix video size while publsihing or subscribing.
 
 PreviewView is the view that CircallManager will render the stream on. You can use the stream in the callback to render  on STSCircallPlayerView by setting the stream, also.
 
