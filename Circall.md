@@ -113,8 +113,8 @@ Users in a room can subscribe published streams in the room. You may find the ne
 ```
 
 ## Reder stream on STSCircallPlayerView
-Just set `stream` property on STSCircallPlayerView to render stream on STSCircallPlayerView.
-You can change `STSCircallScalingMode` to have different scaling mode, too.
+Just set `stream` property on STSCircallPlayerView to render stream on STSCircallPlayerView.  
+You can change `STSCircallScalingMode` to have different scaling mode, too.  
 
 ```
 self.fullScreenVideoView.stream = stream;
