@@ -8,7 +8,7 @@ You could read [StraaS CirCall guides](https://github.com/StraaS/StraaS-circall/
 
 Circall is a video conferencing API which provide the following functionalities:
 - different people count video conferencing
-    - 2p80v: 2 publishers, 80 viewers. For interactive broadcasting use case.
+    - 2p80v: 2 publishers, 80 viewers (reference for [publisher and viewer](https://github.com/StraaS/StraaS-circall/wiki#presenterviewer) ). For interactive broadcasting use case.
     - 4p: 4 publishers. For small meetings, card games.
     - 2p: 2 publishers. 1 to 1 meeting.
 - record video on the cloud
