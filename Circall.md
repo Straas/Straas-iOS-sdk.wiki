@@ -17,7 +17,7 @@ Add following lines to your *Podfile*:
 ```
 
 ## Auth
-[Authentication](https://github.com/StraaS/StraaS-circall/wiki#authentication)
+Please reference [Authentication](https://github.com/StraaS/StraaS-circall/wiki#authentication) to see how to get app token and Circall token.
 
 ## Permission
 
