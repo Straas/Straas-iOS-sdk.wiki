@@ -13,7 +13,7 @@ Circall is a video conferencing API which provides the following functionalities
     - 2p: 2 publishers. 1 to 1 meeting.
 - record video on the cloud  
 
-When you start to use Circall, you need to setup SDK with [Auth].
+When you start to use Circall, you need to setup SDK with [Auth](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#auth).
 
 After you setup SDK, Circall would need to go through this flow:
 - [initialize]: call this to get a CircallManager instance.   
