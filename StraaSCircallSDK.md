@@ -25,7 +25,8 @@ After you setup SDK, Circall would need to go through this flow:
 
 ## Installation
 **Requires Swift 3.2/Xcode 9.3** or later.  
-Set **Build Active Architecture Only** to "Yes": Circall supports `x86_64`, `armv7`, `arm64`, but not `i386`, so for runing on simulator, you might need to set **Build Active Architecture Only** to "Yes".
+
+Set **Build Active Architecture Only** to "Yes": Circall supports `x86_64`, `armv7`, `arm64`, but not `i386`, so for runing on simulator, you might need to set **Build Active Architecture Only** to "Yes". If you don't use Circall module, then you can set it to "NO".
 
 #### CocoaPods
 Add following lines to your *Podfile*:
