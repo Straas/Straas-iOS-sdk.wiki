@@ -7,7 +7,7 @@ StraaS Messaging SDK provides a easy way to establish a Real-Time chatroom or me
 We also provides [ChatRoom](https://github.com/StraaS/StraaS-iOS-sdk/tree/master/Examples/VideoChat/ChatRoom) to build Messaging-UI. This chapter will guide you to install whichever you want to use.
 
 ## Install StraaSMessagingSDK
-**Requires Swift 3.2/Xcode 9.3** or later.
+**Requires Swift 4.0/Xcode 9.3** or later.
 
 If you need Swift 3.x/Xcode 9.2(or eariler) use the v0.13.0.
 
