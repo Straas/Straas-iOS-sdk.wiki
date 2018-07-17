@@ -142,3 +142,59 @@ By default, when the app goes to the background, or the device is locked, iOS wi
 2. Set [`allowsPlayingInBackground`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html#/c:objc(cs)STSSDKPlayerView(py)allowsPlayingInBackground) property of the `STSSDKPlayerView` to `YES` (The default value is `NO`).
 
 3. If you want to let the app users to control the playback on the lock screen and in the control center when the player is playing a media, set [`remoteControlEnabled`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html#/c:objc(cs)STSSDKPlayerView(py)remoteControlEnabled) property of the `STSSDKPlayerView` to `YES` (The default value is `NO`).
+
+## Live DVR
+
+DVR feature allows you to pause, rewind, and play DVR-enabled live events. Once you resume playing, the event will start from where you hit pause so that you won't miss a thing,
+
+### Important things to note
+DVR playback will only be available for a limited amount of time after the live event ends. Currently, the recording will remain open for 10 minutes.
+
+### How to
+
+* **With StraaS iOS player SDK default UI**
+   * Merely call `loadLiveWithId:` then the player will handle everything.
+   * Seeking: Miss something? Seek back and forth in the event by dragging the scrubber backward and forwards. You'll see the timestamp change as you move the scrubber around, so you'll know where you are.
+   * Live: Ready to get back to the real-time coverage of the event? Just click the Live button, and we'll take you there.
+
+* **With customize UI**
+    *  Set [`delegate`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html#/c:objc(cs)STSSDKPlayerView(py)delegate) of the player view and implement [`playerView:seekableTimeRangesChanged:`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Protocols/STSPlayerPlaybackEventDelegate.html#/c:objc(pl)STSPlayerPlaybackEventDelegate(im)playerView:seekableTimeRangesChanged:) and [`playerView:mediaCurrentTimeChanged:`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Protocols/STSPlayerPlaybackEventDelegate.html#/c:objc(pl)STSPlayerPlaybackEventDelegate(im)playerView:mediaCurrentTimeChanged:) methods to update your progress bar (or something else).
+
+       ```objc
+       UISlider * yourProgressBar;
+       Float64 startTime = -1;
+       - (void)playerView:(STSSDKPlayerView *)playerView seekableTimeRangesChanged:(NSArray<NSValue *> *)seekableTimeRanges 
+       {
+          // Update the progress bar of the player according to `seekableTimeRanges`.
+          CMTimeRange timeRange = kCMTimeRangeInvalid;
+          if ([seekableTimeRanges count] > 0) {
+            NSValue * value = [seekableTimeRanges firstObject];
+            [value getValue:&timeRange];
+          }
+          if (CMTIMERANGE_IS_VALID(timeRange) && CMTimeGetSeconds(timeRange.duration) > 0) {
+            Float64 durationInSeconds = CMTimeGetSeconds(timeRange.duration);
+            yourProgressBar.maximumValue = durationInSeconds;
+            startTime = CMTimeGetSeconds(timeRange.start);
+          }
+       }
+       - (void)playerView:(STSSDKPlayerView *)playerView mediaCurrentTimeChanged:(Float64)currentTime 
+       {
+          // Update the progress bar of the player according to `currentTime`.
+          if (startTime >= 0) {
+            return;
+          } 
+          Float64 timeInterval = playbackTime - startTime;
+          yourProgressBar.value = timeInterval;
+       }
+       ```
+    *  Set [`liveEventDelegate`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html#/c:objc(cs)STSSDKPlayerView(py)liveEventDelegate) of the player view and implement [`playerView:liveId:playbackModeChanged:`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Protocols/STSPlayerLiveEventDelegate.html#/c:objc(pl)STSPlayerLiveEventDelegate(im)playerView:liveId:playbackModeChanged:) so that you can update your UI with whether the playback is in live DVR mode.
+
+       ```objc
+       - (void)playerView:(STSSDKPlayerView *)playerView liveId:(NSString *)liveId playbackModeChanged:(BOOL)isInDvrMode
+       {
+          // Update player UI according to `isInDvrMode`.
+       }
+       ```
+    * Call `STSSDKPlayerView`'s  [`seekToTime:`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html#/c:objc(cs)STSSDKPlayerView(im)seekToTime:) method to implement seek feature.
+
+    * Call  `STSSDKPlayerView`'s  [`playAtLiveEdge`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html#/c:objc(cs)STSSDKPlayerView(im)playAtLiveEdge) method when users want to seek the current playback position back to the real-time coverage of live(Live).
