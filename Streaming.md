@@ -14,7 +14,8 @@ Add following lines to your *Podfile*:
 pod 'StraaS-iOS-SDK/Streaming'
 ```
 
-Then run pod install in the command line.
+Then run `pod install` in the command line.
+(You might need to do `pod repo update` before `pod install`.)
 
 ## Getting Started
 
