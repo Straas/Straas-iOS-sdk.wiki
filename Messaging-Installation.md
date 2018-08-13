@@ -31,8 +31,7 @@ If you need Swift 3.x/Xcode 9.2(or eariler) use the v0.13.0.
   end
   ```
 
-- Then run pod install in the command line.
-- (You might need to do pod repo update before pod install.)
+- Then run pod install in the command line. (You might need to do pod repo update before pod install.)
 
 #### Manual Installation
 
