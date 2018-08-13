@@ -34,6 +34,9 @@ Add following lines to your *Podfile*:
   pod 'StraaS-iOS-SDK/Circall'
 ```
 
+Then run pod install in the command line.  
+(You might need to do pod repo update before pod install.)  
+
 ## Auth
 You need to get app token and circall token from [Authentication](https://github.com/StraaS/StraaS-circall/wiki#authentication).
 And then fulfill [client_id](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application) on Xcode to enable StraaS CirCall SDK.
