@@ -13,7 +13,8 @@ Add following lines to your *Podfile*:
   pod 'StraaS-iOS-SDK/Player'
 ```
 
-You might need to do `pod repo update` before `pod install`.
+Then run `pod install` in the command line.
+(You might need to do `pod repo update` before `pod install`.)
 
 ## Getting started
 
