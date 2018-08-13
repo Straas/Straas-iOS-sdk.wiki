@@ -13,6 +13,8 @@ Add following lines to your *Podfile*:
   pod 'StraaS-iOS-SDK/Player'
 ```
 
+You might need to do `pod repo update` before `pod install`.
+
 ## Getting started
 
 **Be sure to [fill up SDK Authentication](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application).**
