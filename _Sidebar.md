@@ -13,12 +13,12 @@
 - [Retrieve Media data](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#retrieve-media-data)
 - [Custom UI](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#custom-ui)
 - [Play a Stream In The Background](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#play-a-stream-in-the-background)
-- [Low Latency Live](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#low-latency-live)
 - [Live DVR](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#live-dvr)
 
 ## PlayerLowLatencyExtension (Unreleased)
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/PlayerLowLatencyExtension#installation)
 - [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/PlayerLowLatencyExtension#getting-started)
+- [Play a Low Latency Stream](https://github.com/StraaS/StraaS-iOS-sdk/wiki/PlayerLowLatencyExtension#play-a-low-latency-stream)
 
 ## Streaming
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Streaming#installation)
