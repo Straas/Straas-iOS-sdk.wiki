@@ -17,8 +17,8 @@
 - [Live DVR](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#live-dvr)
 
 ## PlayerLowLatencyExtension (Unreleased)
-- [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/StraaSCircallSDK#getting-started)
-- [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/StraaSCircallSDK#installation)
+- [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/PlayerLowLatencyExtension#installation)
+- [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/PlayerLowLatencyExtension#getting-started)
 
 ## Streaming
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Streaming#installation)
