@@ -38,6 +38,7 @@
 ## Frameworks Documents
 - [StraaSCoreSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSCoreSDK/)
 - [StraaSPlayerSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/)
+- [StraaSPlayerLowLatencyExtensionSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerLowLatencyExtensionSDK/)
 - [StraaSMessagingSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/)
 - [StraaSStreamingSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK/)
 - [StraaSCircallSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/)
