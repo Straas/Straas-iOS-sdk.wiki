@@ -15,7 +15,7 @@
 - [Play a Stream In The Background](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#play-a-stream-in-the-background)
 - [Live DVR](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#live-dvr)
 
-## PlayerLowLatencyExtension (Unreleased)
+## PlayerLowLatencyExtension
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/PlayerLowLatencyExtension#installation)
 - [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/PlayerLowLatencyExtension#getting-started)
 - [Play a Low Latency Stream](https://github.com/StraaS/StraaS-iOS-sdk/wiki/PlayerLowLatencyExtension#play-a-low-latency-stream)
