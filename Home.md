@@ -12,6 +12,10 @@ StraaS iOS Frameworks:
 
   Media browser and playback.
 
+- **[StraaSPlayerLowLatencyExtensionSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerLowLatencyExtensionSDK/)**
+
+  Low latency live playback
+
 - **[StraaSMessagingSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/)**
 
   Messaging Service framework for **Realtime Chat Room**
