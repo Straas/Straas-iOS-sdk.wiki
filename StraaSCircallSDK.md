@@ -17,9 +17,8 @@ When you start to use Circall, you need to setup SDK with [Auth](https://github.
 
 After you setup SDK, Circall would need to go through this flow:
 - [initialize](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#initialize): call this to get a `STSCircallManager` instance.   
-- [prepare](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#prepare): prepare your local media if you have permission granted.   
 - [connect](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#connect): connect to CirCall room.   
-- [publish](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#publish): publish your local media streaming to CirCall room.
+- [publish](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#publish): publish the host's IPCam RTSP streaming to CirCall room.
 - [subscribe](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#subscribe) & CircallStream set stream: subscribe and set stream upon to view remote stream.
 
 
