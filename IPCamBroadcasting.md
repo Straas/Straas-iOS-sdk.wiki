@@ -1,6 +1,8 @@
 # Overview
-StraaS CirCall SDK provides a easy way for host to share the scene from his/her IPCam to people.
+StraaS CirCall SDK provides an easy way for streaming video from the IPCam to audiences. There are two types of characters in this scenario.
 
+Host: The host can pass the RTSP URL to the room for triggering the room to receive the video stream from the IPCam.  
+Viewer: Viewers can subscribe the stream from the room, then they can watch the video from the IPCam in real time.
 
 # Getting Started
 This shows you how to start a CirCall step by step.
@@ -38,32 +40,22 @@ And then fulfill [client_id](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-C
 ## Initial
 
 * To get a CircallManager, you should call `[[CircallManager alloc] init]` or `[CircallManager new]`. 
-* You have to get the permission of camera and microphone for CircallManager first, too.
 
 
 ## Prepare
 
-* After getting a CircallManager, you can use `preapare` to put configuration in CircallManager to create a local stream that you can publish later. For users who subscribe stream only, it's not necessary to call prepare.
+* After getting a [CircallManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html), you can use [prepareForUrl](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Classes/STSCircallManager.html#/c:objc(cs)STSCircallManager(im)prepareForUrlWithSuccess:failure:) to prepare and change the [Circall state](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Enums/STSCircallState.html) to [STATE_PREPARED](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Enums/STSCircallState.html#/c:@E@STSCircallState@STSCircallStatePrepared).
 
 ```objc
-STSCircallStreamConfig * streamConfig = [STSCircallStreamConfig new];
-streamConfig.minVideoSize = CGSizeMake(640, 360);
-    
-[self.circallManager prepareWithPreviewView:previewView streamConfig:streamConfig success:^(STSCircallStream * stream) {
+[self.circallManager prepareForUrlWithSuccess:^(STSCircallStream * stream) {
     // success callback
 } failure:^(NSError *error) {
     // failure callback
 }];
 ```
 
-`STSCircallStreamConfig` is for setting max video size and mix video size while publishing or subscribing.
 
-PreviewView is the view that CircallManager will render the stream on. You can use the stream in the callback to render on STSCircallPlayerView by setting the stream, also.
-
-You can set up delegate `STSCircallManagerDelegate` to receive delegate callback from STSCircallManager, too.
-
-
-## Connect
+## Connect to a room
 
 You would need to connect to a "room" to publish your local stream or subscribe to streams in the room. Here is a snippet for showing how to connect to a room.
 
@@ -78,65 +70,85 @@ You would need to connect to a "room" to publish your local stream or subscribe 
 `circallToken ` is a token for accessing Circall API, you would need to get it with [Circall token API](https://cms-rc.straas.io/api/internal/docs#!/app/postApiV1AppToken) from your backend.
 
 
+## Set STSCircallManagerDelegate
+You can use [STSCircallManagerDelegate](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Protocols/STSCircallManagerDelegate.html) to receive callbacks about [error](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Enums/STSCircallErrorCode.html) and room events (didAddStream, didRemoveStream, onError).
+
+
 ## Publish
-You would need corresponding [role](https://github.com/StraaS/StraaS-circall/wiki#role) to publish your stream.  
-To publish your local stream, you would need to prepare `STSCircallPublishConfig ` to set up the max video and audio bit rate.
+
+If you are in a room already, you can use [publishWithUrl](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Classes/STSCircallManager.html#/c:objc(cs)STSCircallManager(im)publishWithUrlConfig:success:failure:) to publish the remote source(Should be RTSP, e.g. RTSP stream from a IPCam).
 
 ```
-STSCircallPublishConfig * config = [STSCircallPublishConfig new];
-config.maxVideoBitrate = @(600000);
-config.maxAudioBitrate = @(64000);
-[weakSelf.circallManager publishWithConfig:config success:^{
-    NSLog(@"publishWithConfig success");
+STSCircallPublishWithUrlConfig *config = [[STSCircallPublishWithUrlConfig alloc] initWithUrl:weakSelf.url];
+[weakSelf.circallManager publishWithUrlConfig:config success:^(STSCircallStream * _Nonnull stream) {
+    // success callback
 } failure:^(NSError * _Nonnull error) {
-    NSLog(@"publishWithConfig failure");
+    // failure callback
 }];
 ```
-`STSCircallPublishConfig` allows you to specify audio and video bitrate for your publish streaming.
-After the operation succeeds, it means you are connected with StraaS CirCall room and publishing your local stream to everyone in the same room.
 
 ## Subscribe
-Users in a room can subscribe published streams in the room. You may find the newly added stream from `STSCircallManagerDelegate`, and then you can subscribe to it.
+
+After [publish](#publish) succeeds, it means you are publishing the RTSP source as a stream to the room.  
+Then, everyone in the same room, including you, can [subscribe](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Classes/STSCircallManager.html#/c:objc(cs)STSCircallManager(im)subscribeStream:success:failure:) the stream:
+
+* _If you are the one who publishes the stream, that is, `host`._
+
+```
+[weakSelf.circallManager publishWithUrlConfig:config success:^(STSCircallStream * _Nonnull stream) {
+    subscribeStream(stream);
+} failure:^(NSError * _Nonnull error) {
+    // failure callback
+}];
+```
+
+* _If you are `not` the one who publishes the stream, that is, `viewer`._
 
 ```
 - (void)circallManager:(STSCircallManager *)manager didAddStream:(STSCircallStream *)stream {
-    __weak STSCircallSingleVideoCallViewController *weakSelf = self;
+    __weak STSCircallIPCamBroadcastingViewerViewController *weakSelf = self;
     [manager subscribeStream:stream success:^(STSCircallStream * _Nonnull stream) {
-        weakSelf.fullScreenVideoView.stream = stream;
+        weakSelf.viewerView.stream = stream;
     } failure:^(STSCircallStream * _Nonnull stream, NSError * _Nonnull error) {
-        weakSelf.viewControllerState = STSCircallSingleVideoCallViewControllerStateConnected;
-        weakSelf.fullScreenVideoView.stream = stream;
+        weakSelf.viewerView.stream = nil;
     }];
 }
 ```
 
-## Reder stream on STSCircallPlayerView
-Just set `stream` property on STSCircallPlayerView to render stream on STSCircallPlayerView.  
-You can change `STSCircallScalingMode` to have different scaling mode, too.  
+Moreover, remember to add this video streaming into your UI after subscription succeeds.  
 
 ```
-self.fullScreenVideoView.stream = stream;
+[manager subscribeStream:stream success:^(STSCircallStream * _Nonnull stream) {
+    weakSelf.hostView.stream = stream;
+} failure:^(STSCircallStream * _Nonnull stream, NSError * _Nonnull error) {
+    weakSelf.hostView.stream = nil;
+}];
 ```
 
-## Recording
-You would need the corresponding [role](https://github.com/StraaS/StraaS-circall/wiki#recording) to record self or other people's stream.
+## Disconnect
+
+Call [disconnect](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Classes/STSCircallManager.html#/c:objc(cs)STSCircallManager(im)disconnectWithSuccess:failure:) when you want to leave the room.  
+But before you disconnect, remember to call [unpublish](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Classes/STSCircallManager.html#/c:objc(cs)STSCircallManager(im)unpublishWithSuccess:failure:) if you are publishing.
+
+* Unpublish and Disconnect
 
 ```
-[self.circallManager startRecordingStream:self.fullScreenVideoView.stream success:^{
-    weakSelf.recordingState = STSCircallSingleVideoCallViewControllerRecordingStateRecording;
+void (^disconnectCircall)() = ^() {
+    [weakSelf.circallManager disconnectWithSuccess:^{
+        popViewController();
+    } failure:^(NSError * _Nonnull error) {
+        NSLog(@"failed to disconnect error:%@",error);
+        popViewController();
+    }];
+};
+
+[weakSelf.circallManager unpublishWithSuccess:^{
+    disconnectCircall();
 } failure:^(NSError * _Nonnull error) {
-    weakSelf.recordingState = STSCircallSingleVideoCallViewControllerRecordingStateIdel;
-    [weakSelf showAlertWithTitle:@"Error" message:[NSString stringWithFormat:@"start record failed with error:%@",error]];
+    disconnectCircall();
 }];
 ```
 
 ## Error Codes
 You might get the errors from the STSCircallManagerDelegate delegate method `- (void)circallManager:(STSCircallManager *)manager onError:(NSError *)error;`.    
 The file `NSError+StraaSCircallSDK.h` lists the Circall errors.
-
-## Configs
-We provide three configs for different purposes:
-
-- `STSCircallStreamConfig` allows you to specify configs for preparing local streams, it determines including front/back camera and targeting camera video size, etc.
-- `STSCircallScalingMode` allows you to specify configs for rendering(playing) local or remote streams, it determines how video stream scaled on your renderer view, etc.
-- `STSCircallPublishConfig` allows you to specify configs for publishing the local streams, it determines max video and audio bitrate, etc.
