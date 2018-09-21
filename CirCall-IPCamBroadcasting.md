@@ -60,7 +60,7 @@ When you start to use Circall, you need to setup SDK with [Auth](https://github.
 ```
 
 
-## Connect to a room
+## Connect
 
 You would need to connect to a "room" to publish your local stream or subscribe to streams in the room. Here is a snippet for showing how to connect to a room.
 
