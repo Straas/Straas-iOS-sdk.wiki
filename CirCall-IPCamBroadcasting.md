@@ -10,7 +10,7 @@ StraaS CirCall SDK provides an easy way for streaming video from the IPCam to au
 The figure below shows the overall CirCall sample app usage flow: ![CirCall SDK flow](https://github.com/jasonchuang/pngs/blob/master/circall_sdk_flow.png)
 
 - [initialize](https://github.com/StraaS/StraaS-iOS-sdk/wiki/CirCall-IPCamBroadcasting#initialize): Call this to get a `STSCircallManager` instance.
-- [prepare](https://github.com/StraaS/StraaS-iOS-sdk/wiki/CirCall-IPCamBroadcasting#preapre): To prepare for sending/receiving RTSP stream.   
+- [prepare](https://github.com/StraaS/StraaS-iOS-sdk/wiki/CirCall-IPCamBroadcasting#prepare): To prepare for sending/receiving RTSP stream.   
 - [connect](https://github.com/StraaS/StraaS-iOS-sdk/wiki/CirCall-IPCamBroadcasting#connect): To connect to CirCall room.   
 - [publish](https://github.com/StraaS/StraaS-iOS-sdk/wiki/CirCall-IPCamBroadcasting#publish): The host needs to publish the RTSP streaming to the CirCall room.
 - [subscribe](https://github.com/StraaS/StraaS-iOS-sdk/wiki/CirCall-IPCamBroadcasting#subscribe) & set stream: subscribe and set stream upon to view remote stream. For the host, he/she needs to subscribe self RTSP stream also.
@@ -42,7 +42,7 @@ For IPCam broadcasting scenario, it uses the following token:
 
 When you start to use Circall, you need to setup SDK with [Auth](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#auth).
 
-## Initial
+## Initialize
 
 * To get a CircallManager, you should call `[[CircallManager alloc] init]` or `[CircallManager new]`. 
 
