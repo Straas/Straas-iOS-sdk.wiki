@@ -1,5 +1,5 @@
 # Overview
-StraaS CirCall SDK provides an easy way to establish a video conferencing to StraaS!
+StraaS CirCall SDK provides a easy way for host to share the scene from his/her IPCam to people.
 
 
 # Getting Started
