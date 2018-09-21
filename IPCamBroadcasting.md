@@ -150,5 +150,5 @@ void (^disconnectCircall)() = ^() {
 ```
 
 ## Error Codes
-You might get the errors from the STSCircallManagerDelegate delegate method `- (void)circallManager:(STSCircallManager *)manager onError:(NSError *)error;`.    
-The file `NSError+StraaSCircallSDK.h` lists the [Circall errors](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Enums/STSCircallErrorCode.html).
+You might get the errors from the STSCircallManagerDelegate delegate method `- (void)circallManager:(STSCircallManager *)manager onError:(NSError *)error;`.      
+The file `NSError+StraaSCircallSDK.h` lists the [Circall errors](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Enums/STSCircallErrorCode.html).  
