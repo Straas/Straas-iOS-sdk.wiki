@@ -137,7 +137,6 @@ void (^disconnectCircall)() = ^() {
     [weakSelf.circallManager disconnectWithSuccess:^{
         popViewController();
     } failure:^(NSError * _Nonnull error) {
-        NSLog(@"failed to disconnect error:%@",error);
         popViewController();
     }];
 };
