@@ -1,23 +1,23 @@
 # Overview
 StraaS CirCall SDK provides an easy way for streaming video from the IPCam to audiences. There are two types of characters in this scenario.
 
-Host: The host can pass the RTSP URL to the room for triggering the room to receive the video stream from the IPCam.  
-Viewer: Viewers can subscribe the stream from the room, then they can watch the video from the IPCam in real time.
+* `Host`: The host can pass the RTSP URL to the room for triggering the room to receive the video stream from the IPCam.
+* `Viewer`: Viewers can subscribe the stream from the room, then they can watch the video from the IPCam in real time.
+![](https://user-images.githubusercontent.com/4215441/45870846-81910180-bdbe-11e8-9cd5-780a2441814c.png)
+
+## Flow
+
+The figure below shows the overall CirCall sample app usage flow: ![CirCall SDK flow](https://github.com/jasonchuang/pngs/blob/master/circall_sdk_flow.png)
+
+- [initialize](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#initialize): Call this to get a `STSCircallManager` instance.
+- [prepare](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#preapre): To prepare for sending/receiving RTSP stream.   
+- [connect](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#connect): To connect to CirCall room.   
+- [publish](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#publish): The host needs to publish the RTSP streaming to the CirCall room.
+- [subscribe](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#subscribe) & set stream: subscribe and set stream upon to view remote stream. For the host, he/she needs to subscribe self RTSP stream also.
 
 # Getting Started
 This shows you how to start a CirCall step by step.
 You could read [StraaS CirCall guides](https://github.com/StraaS/StraaS-circall/wiki) for Circall basic concept first.
-
-Circall is a video conferencing API which provides the following functionalities, for IPCam broadcasting scenario, it uses the following token:
-- 2p80v: 2 publishers, 80 viewers (reference for [publisher and viewer](https://github.com/StraaS/StraaS-circall/wiki#presenterviewer) ). For interactive broadcasting use case.
-
-When you start to use Circall, you need to setup SDK with [Auth](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#auth).
-
-After you setup SDK, Circall would need to go through this flow:
-- [initialize](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#initialize): Call this to get a `STSCircallManager` instance.   
-- [connect](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#connect): To connect to CirCall room.   
-- [publish](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#publish): The host needs to publish the RTSP streaming to the CirCall room.
-- [subscribe](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#subscribe) & CircallStream set stream: subscribe and set stream upon to view remote stream. For host, it needs to subscribe self RTSP stream also.
 
 ## Installation
 **Requires Swift 4.0/Xcode 9.3** or later.  
@@ -36,6 +36,11 @@ Then run `pod install` in the command line.
 ## Auth
 You need to get app token and circall token from [Authentication](https://github.com/StraaS/StraaS-circall/wiki#authentication).
 And then fulfill [client_id](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application) on Xcode to enable StraaS CirCall SDK.
+
+For IPCam broadcasting scenario, it uses the following token:
+- 2p80v: 2 publishers, 80 viewers (reference for [publisher and viewer](https://github.com/StraaS/StraaS-circall/wiki#presenterviewer) ). For interactive broadcasting use case.
+
+When you start to use Circall, you need to setup SDK with [Auth](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#auth).
 
 ## Initial
 
