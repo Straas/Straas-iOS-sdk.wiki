@@ -3,185 +3,140 @@ StraaS CirCall SDK provides a easy way for host to share the scene from his/her 
 
 
 # Getting Started
-This shows you how to start step by step.  
-You could read [javadoc](https://straas.github.io/StraaS-android-sdk-sample/) for more detail about the code this page mentions below.  
+This shows you how to start a CirCall step by step.
+You could read [StraaS CirCall guides](https://github.com/StraaS/StraaS-circall/wiki) for Circall basic concept first.
 
-## Include
-Add dependency on jCenter using Gradle.
+Circall is a video conferencing API which provides the following functionalities, for IPCam broadcasting scenario, it uses the following token:
+- 2p80v: 2 publishers, 80 viewers (reference for [publisher and viewer](https://github.com/StraaS/StraaS-circall/wiki#presenterviewer) ). For interactive broadcasting use case.
 
-X.X.X is your preferred version, CirCall Android SDK starting from StraaS SDK version [0.10.0](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md#version-0100). For the version information, see 
-[CHANGELOG](https://github.com/StraaS/StraaS-android-sdk-sample/blob/master/CHANGELOG.md)
+When you start to use Circall, you need to setup SDK with [Auth](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#auth).
+
+After you setup SDK, Circall would need to go through this flow:
+- [initialize](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#initialize): call this to get a `STSCircallManager` instance.   
+- [connect](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#connect): connect to CirCall room.   
+- [publish](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#publish): publish the RTSP streaming to the CirCall room.
+- [subscribe](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#subscribe) & CircallStream set stream: subscribe and set stream upon to view remote stream. For host, it needs to subscribe self RTSP stream also.
+
+## Installation
+**Requires Swift 4.0/Xcode 9.3** or later.  
+
+Set **Build Active Architecture Only** to "Yes": Circall supports `x86_64`, `armv7`, `arm64`, but not `i386`, so for runing on simulator, you might need to set **Build Active Architecture Only** to "Yes". If you don't use Circall module, then you can set it to "NO".
+
+#### CocoaPods
+Add following lines to your *Podfile*:
 ```
-compile 'io.straas.android.sdk:straas-circall:X.X.X'
+  pod 'StraaS-iOS-SDK/Circall'
 ```
 
-## Credential
-Fulfill [StraaS SDK-Credential](https://github.com/StraaS/StraaS-android-sdk-sample/wiki/SDK-Credential) to enable StraaS CirCall SDK.
+Then run `pod install` in the command line.  
+(You might need to do `pod repo update` before `pod install`.)  
 
-## Initialize  CircallManager
+## Auth
+You need to get app token and circall token from [Authentication](https://github.com/StraaS/StraaS-circall/wiki#authentication).
+And then fulfill [client_id](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application) on Xcode to enable StraaS CirCall SDK.
 
-* CircallManager is the main class to use CirCall service. It can be used to connect to a room, publish and subscribe streams, start and stop recording for a specific stream with a specified [CirCall token](https://github.com/StraaS/StraaS-circall/wiki/CirCall-Token). To get a CircallManager, you should call [CircallManager.initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize--). You will get a CircallManager if task succeeds.
+## Initial
 
-```java
-CircallManager.initialize().addOnSuccessListener(task -> {
-    // Keep your CircallManager
-    mCircallManager = task.getResult();
-}).addOnFailureListener(task -> {
-    // handle error
-});
-```
+* To get a CircallManager, you should call `[[CircallManager alloc] init]` or `[CircallManager new]`. 
+* You have to get the permission of camera and microphone for CircallManager first, too.
+
 
 ## Prepare
 
-* After getting a [CircallManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html), you can use [prepareForUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForUrl-android.content.Context-) to prepare and change the [Circall state](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#getCircallState--) to [STATE_PREPARED](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#STATE_PREPARED).
+* After getting a CircallManager, you can use `preapare` to put configuration in CircallManager to create a local stream that you can publish later. For users who subscribe stream only, it's not necessary to call prepare.
 
-```java
-mCircallManager.prepare(context).addOnSuccessListener(task -> {
-    ...
-}).addOnFailureListener(task -> {
-    // Handle error
-});
+```objc
+STSCircallStreamConfig * streamConfig = [STSCircallStreamConfig new];
+streamConfig.minVideoSize = CGSizeMake(640, 360);
+    
+[self.circallManager prepareWithPreviewView:previewView streamConfig:streamConfig success:^(STSCircallStream * stream) {
+    // success callback
+} failure:^(NSError *error) {
+    // failure callback
+}];
 ```
 
+`STSCircallStreamConfig` is for setting max video size and mix video size while publishing or subscribing.
 
-## Set listener
-You can use [addEventListener](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#addEventListener-io.straas.android.sdk.circall.interfaces.EventListener-) to add listener about [error](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) and room events, see the [Events](events) section for more details.
+PreviewView is the view that CircallManager will render the stream on. You can use the stream in the callback to render on STSCircallPlayerView by setting the stream, also.
+
+You can set up delegate `STSCircallManagerDelegate` to receive delegate callback from STSCircallManager, too.
 
 
-## Connect to a room
-After [prepareForUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForUrl-android.content.Context-) succeeds, you will be able to connect to a room.
-Then, you can interactive with other people in the same room:
+## Connect
 
-* Use [connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect-io.straas.android.sdk.circall.CircallToken-) to connect to room with your specified [CirCall token](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallToken.html).
+You would need to connect to a "room" to publish your local stream or subscribe to streams in the room. Here is a snippet for showing how to connect to a room.
 
 ```
-CircallToken token = new CircallToken("<token>");
-mCircallManager.connect(token).addOnCompleteListener(task -> {
-    if (task.isSuccessful()) {
-        //success
-    } else {
-        //error handle
-    }
-});
+[self.circallManager connectWithCircallToken:circallToken success:^{
+    // success callback
+} failure:^(NSError * _Nonnull error) {
+    // failure callback
+}];
 ```
+
+`circallToken ` is a token for accessing Circall API, you would need to get it with [Circall token API](https://cms-rc.straas.io/api/internal/docs#!/app/postApiV1AppToken) from your backend.
+
 
 ## Publish
-
-If you are in a room already, you can use [publishWithUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publishWithUrl-io.straas.android.sdk.circall.CircallPublishWithUrlConfig-) to publish the remote source(Should be RTSP, e.g. RTSP stream from a IPCam).  
-* We use [Data Binding Library](https://developer.android.com/topic/libraries/data-binding/) for CirCall samples:
+You would need corresponding [role](https://github.com/StraaS/StraaS-circall/wiki#role) to publish your stream.  
+To publish your local stream, you would need to prepare `STSCircallPublishConfig ` to set up the max video and audio bit rate.
 
 ```
-CircallPublishWithUrlConfig config = new CircallPublishWithUrlConfig.Builder().url("<RTSP URL>").build()
-
-if (mCircallManager != null && mCircallManager.getCircallState() == CircallManager.STATE_CONNECTED) {
-    mCircallManager.publishWithUrl(config).addOnCompleteListener(task -> {
-        // update UI accordingly
-        mBinding.setState(STATE_CONNECTED);
-        mBinding.setShowActionButtons(true);
-    });
-}
+STSCircallPublishConfig * config = [STSCircallPublishConfig new];
+config.maxVideoBitrate = @(600000);
+config.maxAudioBitrate = @(64000);
+[weakSelf.circallManager publishWithConfig:config success:^{
+    NSLog(@"publishWithConfig success");
+} failure:^(NSError * _Nonnull error) {
+    NSLog(@"publishWithConfig failure");
+}];
 ```
+`STSCircallPublishConfig` allows you to specify audio and video bitrate for your publish streaming.
+After the operation succeeds, it means you are connected with StraaS CirCall room and publishing your local stream to everyone in the same room.
 
 ## Subscribe
+Users in a room can subscribe published streams in the room. You may find the newly added stream from `STSCircallManagerDelegate`, and then you can subscribe to it.
 
-After [publish](#publish) succeeds, it means you are publishing the RTSP source as a stream to the room.  
-Then, everyone in the same room, including you, can [subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) the stream:
-
-* _If you are the one who publishes the stream._
-```java
-@Override
-public void onStreamPublished(CircallStream stream) {
-    if (mCircallManager != null && stream != null) {
-        mCircallManager.subscribe(stream);
-    }
+```
+- (void)circallManager:(STSCircallManager *)manager didAddStream:(STSCircallStream *)stream {
+    __weak STSCircallSingleVideoCallViewController *weakSelf = self;
+    [manager subscribeStream:stream success:^(STSCircallStream * _Nonnull stream) {
+        weakSelf.fullScreenVideoView.stream = stream;
+    } failure:^(STSCircallStream * _Nonnull stream, NSError * _Nonnull error) {
+        weakSelf.viewControllerState = STSCircallSingleVideoCallViewControllerStateConnected;
+        weakSelf.fullScreenVideoView.stream = stream;
+    }];
 }
 ```
 
-* _If you are `not` the one who publishes the stream._
-```java
-@Override
-public void onStreamAdded(CircallStream stream) {
-    if (mCircallManager != null && stream != null) {
-        mCircallManager.subscribe(stream);
-    }
-}
+## Reder stream on STSCircallPlayerView
+Just set `stream` property on STSCircallPlayerView to render stream on STSCircallPlayerView.  
+You can change `STSCircallScalingMode` to have different scaling mode, too.  
+
+```
+self.fullScreenVideoView.stream = stream;
 ```
 
-Moreover, remember to add this video streaming into your UI after subscription succeeds.  
+## Recording
+You would need the corresponding [role](https://github.com/StraaS/StraaS-circall/wiki#recording) to record self or other people's stream.
 
-* Use [CircallStream#setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-) to do this:
-```java
-@Override
-public void onStreamSubscribed(CircallStream stream) {
-    mBinding.fullscreenVideoView.setVisibility(View.VISIBLE);
-    stream.setRenderer(mBinding.fullscreenVideoView, CircallPlayConfig.ASPECT_FILL);
-    mRemoteCircallStream = stream;
-}
 ```
-
-
-## Disconnect / destroy CirCallManager
-
-Call [disconnect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#disconnect--) when you want to leave the room.  
-But before you disconnect, remember to call [unpublish](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#unpublish--) if you are publishing or [unsubscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#unsubscribe-io.straas.android.sdk.circall.CircallStream-) for all [CircallStreams](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html) you are subscribing.
-
-* Unsubscribe
-```java
-mCircallManager.unsubscribe(mSubscribedCircallStream);
+[self.circallManager startRecordingStream:self.fullScreenVideoView.stream success:^{
+    weakSelf.recordingState = STSCircallSingleVideoCallViewControllerRecordingStateRecording;
+} failure:^(NSError * _Nonnull error) {
+    weakSelf.recordingState = STSCircallSingleVideoCallViewControllerRecordingStateIdel;
+    [weakSelf showAlertWithTitle:@"Error" message:[NSString stringWithFormat:@"start record failed with error:%@",error]];
+}];
 ```
-
-* Unpublish
-```java
-mCircallManager.unpublish();
-```
-
-* Disconnect
-```java
-mCircallManager.disconnect();
-```
-
-* If you don't use [CircallManager](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html) any more, call [CircallManager#destroy](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#destroy--);
-```java
-mCircallManager.destroy();
-```
-
-## Events
-
-The following list shows what events you are able to receive in a room.  
-You could read [Set listener](#set-listener) to know how to register events.
-
- * [onStreamAdded](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamAdded-io.straas.android.sdk.circall.CircallStream-): Received when other people publish a stream to the room. You could subscribe the CircallStream if you want.
- * [onStreamPublished](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamPublished-io.straas.android.sdk.circall.CircallStream-): Received when you [publish](#publish) succeeds and and the CircallStream is ready for subscribing.
- * [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-): Received when you [subscribe](#subscribe) succeeds. It means you can add this video streaming into your UI.
- * [onStreamUpdated](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamUpdated-io.straas.android.sdk.circall.CircallStream-): Received when the information of a remote stream is updated.
- * [onStreamRemoved](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamRemoved-io.straas.android.sdk.circall.CircallStream-): Received when a remote stream unpublishes from the room. It means you can't receive this remote stream anymore.
- * [onError](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-): Received when an error happens. The error could be one of NetworkException, PublishStreamException or SubscribeStreamException. Visit [CircallException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/CircallException.html) for more details.
-
-You can refer to [EventListener docs](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html) for more details.
-
 
 ## Error Codes
+You might get the errors from the STSCircallManagerDelegate delegate method `- (void)circallManager:(STSCircallManager *)manager onError:(NSError *)error;`.    
+The file `NSError+StraaSCircallSDK.h` lists the Circall errors.
 
-* All async operations of StraaS Android CirCall SDK return [google gms task](https://developers.google.com/android/reference/com/google/android/gms/tasks/Task). When an error occurs, task  will be returned with [Exception](https://developers.google.com/android/reference/com/google/android/gms/tasks/Task.html#getException()). Please check [Circall.exception](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/package-summary.html) to do error handling.
+## Configs
+We provide three configs for different purposes:
 
-* As for the [onError](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onError-java.lang.Exception-) events you receive from EventListener, you could visit [CircallException](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/exception/CircallException.html) for error handling.
-
-## Overall flow
-
-The figure below shows the overall CirCall sample app usage flow: ![CirCall SDK flow](https://github.com/jasonchuang/pngs/blob/master/circall_sdk_flow.png)
-
-1. [CircallManager.initialize](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#initialize--): call this to get a CircallManager instance.
-1. [CircallManager.prepareForUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#prepareForUrl-android.content.Context-): prepare something before you connect to a CirCall room.
-1. [CircallManager.connect](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#connect-io.straas.android.sdk.circall.CircallToken-): connect to a CirCall room.
-1. [CircallManager.publishWithUrl](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#publishWithUrl-io.straas.android.sdk.circall.CircallPublishWithUrlConfig-): publish the remote source(Should be RTSP, e.g. RTSP stream from a IPCam) to the CirCall room.
-1. [CircallManager.subscribe](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallManager.html#subscribe-io.straas.android.sdk.circall.CircallStream-) & [CircallStream.setRenderer](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/CircallStream.html#setRenderer-io.straas.android.sdk.circall.CircallPlayerView-io.straas.android.sdk.circall.CircallPlayConfig-): subscribe and setRenderer upon [onStreamAdded](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamAdded-io.straas.android.sdk.circall.CircallStream-)/[onStreamPublished](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamPublished-io.straas.android.sdk.circall.CircallStream-) and [onStreamSubscribed](https://straas.github.io/StraaS-android-sdk-sample/io/straas/android/sdk/circall/interfaces/EventListener.html#onStreamSubscribed-io.straas.android.sdk.circall.CircallStream-) respectively to view remote subscribed stream.
-
-
-## Build CirCall demo app
-
-```shell
-# ./gradlew :circallDemo:assembleDebug
-```
-
-
-You can see [API document](https://straas.github.io/StraaS-android-sdk-sample/) for more details.
+- `STSCircallStreamConfig` allows you to specify configs for preparing local streams, it determines including front/back camera and targeting camera video size, etc.
+- `STSCircallScalingMode` allows you to specify configs for rendering(playing) local or remote streams, it determines how video stream scaled on your renderer view, etc.
+- `STSCircallPublishConfig` allows you to specify configs for publishing the local streams, it determines max video and audio bitrate, etc.
