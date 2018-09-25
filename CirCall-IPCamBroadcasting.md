@@ -2,7 +2,7 @@
 StraaS CirCall SDK provides an easy way for streaming video from the IPCam to audiences. There are two types of characters in this scenario.
 
 * `Host`: The host can pass the RTSP URL to the room for triggering the room to receive the video stream from the IPCam.
-* `Viewer`: Viewers can subscribe the stream from the room, then they can watch the video from the IPCam in real time.
+* `Viewer`: Viewers can subscribe the stream from the room, then they can watch the video from the IPCam in ultra-low latency. 
 ![](https://user-images.githubusercontent.com/4215441/45870846-81910180-bdbe-11e8-9cd5-780a2441814c.png)
 
 ## Flow
@@ -20,6 +20,9 @@ This shows you how to start a CirCall step by step.
 You could read [StraaS CirCall guides](https://github.com/StraaS/StraaS-circall/wiki) for Circall basic concept first.
 
 ## Installation
+
+Circall RTSP available from `v0.20.0`.
+
 **Requires Swift 4.0/Xcode 9.3** or later.  
 
 Set **Build Active Architecture Only** to "Yes": Circall supports `x86_64`, `armv7`, `arm64`, but not `i386`, so for runing on simulator, you might need to set **Build Active Architecture Only** to "Yes". If you don't use Circall module, then you can set it to "NO".
