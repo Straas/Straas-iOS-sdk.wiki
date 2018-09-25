@@ -36,8 +36,9 @@
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/StraaSCircallSDK#installation)
 
 ### IPCam Broadcasting
-- [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/IPCamBroadcasting#getting-started)
-- [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/IPCamBroadcasting#installation)
+- [Overview](https://github.com/StraaS/StraaS-iOS-sdk/wiki/CirCall-IPCamBroadcasting#overview)
+- [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/CirCall-IPCamBroadcasting#getting-started)
+- [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/CirCall-IPCamBroadcasting#installation)
 
 ## Frameworks Documents
 - [StraaSCoreSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSCoreSDK/)
