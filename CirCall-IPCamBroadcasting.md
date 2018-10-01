@@ -140,7 +140,7 @@ But before you disconnect, remember to call [unsubscribe](https://straas.github.
 
 
 
-* Unpublish and Disconnect
+* Unsubscribe, Unpublish and Disconnect
 
 ```
 void (^disconnectCircall)() = ^() {
@@ -151,10 +151,18 @@ void (^disconnectCircall)() = ^() {
     }];
 };
 
-[weakSelf.circallManager unpublishWithSuccess:^{
-    disconnectCircall();
+void (^unsubscribe)() = ^() {
+    [weakSelf.circallManager unpublishWithSuccess:^{
+        disconnectCircall();
+    } failure:^(NSError * _Nonnull error) {
+        disconnectCircall();
+    }];
+};
+
+[weakSelf.circallManager unsubscribeStream:self.hostView.stream success:^{
+    unsubscribe();
 } failure:^(NSError * _Nonnull error) {
-    disconnectCircall();
+    unsubscribe();
 }];
 ```
 
