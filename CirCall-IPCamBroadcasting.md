@@ -136,7 +136,9 @@ Moreover, remember to add this video streaming into your UI after subscription s
 ## Disconnect
 
 Call [disconnect](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Classes/STSCircallManager.html#/c:objc(cs)STSCircallManager(im)disconnectWithSuccess:failure:) when you want to leave the room.  
-But before you disconnect, remember to call [unpublish](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Classes/STSCircallManager.html#/c:objc(cs)STSCircallManager(im)unpublishWithSuccess:failure:) if you are publishing.
+But before you disconnect, remember to call [unsubscribe](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Classes/STSCircallManager.html#/c:objc(cs)STSCircallManager(im)unsubscribeStream:success:failure:) for all CircallStreams you are subscribing and [unpublish](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/Classes/STSCircallManager.html#/c:objc(cs)STSCircallManager(im)unpublishWithSuccess:failure:) if you are publishing.
+
+
 
 * Unpublish and Disconnect
 
