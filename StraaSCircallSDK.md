@@ -55,7 +55,8 @@ And then fulfill [client_id](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-C
 STSCircallStreamConfig * streamConfig = [STSCircallStreamConfig new];
 streamConfig.minVideoSize = CGSizeMake(640, 360);
     
-[self.circallManager prepareWithPreviewView:previewView streamConfig:streamConfig success:^(STSCircallStream * stream) {
+[self.circallManager prepareForCameraCaptureWithStreamConfig:streamConfig success:^(STSCircallStream * stream) {
+    weakSelf.pictureInPictureVideoView.stream = stream;
     // success callback
 } failure:^(NSError *error) {
     // failure callback
@@ -63,9 +64,7 @@ streamConfig.minVideoSize = CGSizeMake(640, 360);
 ```
 
 `STSCircallStreamConfig` is for setting max video size and mix video size while publishing or subscribing.
-
-PreviewView is the view that CircallManager will render the stream on. You can use the stream in the callback to render on STSCircallPlayerView by setting the stream, also.
-
+You would need to use the stream in the callback to render on STSCircallPlayerView by setting the stream.
 You can set up delegate `STSCircallManagerDelegate` to receive delegate callback from STSCircallManager, too.
 
 
