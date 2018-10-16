@@ -63,9 +63,9 @@ streamConfig.minVideoSize = CGSizeMake(640, 360);
 }];
 ```
 
-`STSCircallStreamConfig` is for setting max video size and mix video size while publishing or subscribing.
-You would need to use the stream in the callback to render on STSCircallPlayerView by setting the stream.
-You can set up delegate `STSCircallManagerDelegate` to receive delegate callback from STSCircallManager, too.
+`STSCircallStreamConfig` is for setting max video size and mix video size while publishing or subscribing.  
+You would need to use the stream in the callback to render on STSCircallPlayerView by setting the stream.  
+You can set up delegate `STSCircallManagerDelegate` to receive delegate callback from STSCircallManager, too.  
 
 
 ## Connect
