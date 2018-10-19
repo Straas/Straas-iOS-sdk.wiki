@@ -172,4 +172,5 @@ The file `NSError+StraaSCircallSDK.h` lists the [Circall errors](https://straas.
 
 
 ## getVideoFrame in `STSCircallPlayerView`
-You can get UIImage out of the view. The behavior now is different from Android, which will get the image from the stream.
+You can get an image out of the view and save it to the album. Notice: the image you get is slightly bigger than the actual stream size.
+The behavior now is different from Android, which will get the image from the stream.
