@@ -145,3 +145,8 @@ We provide three configs for different purposes:
 - `STSCircallStreamConfig` allows you to specify configs for preparing local streams, it determines including front/back camera and targeting camera video size, etc.
 - `STSCircallScalingMode` allows you to specify configs for rendering(playing) local or remote streams, it determines how video stream scaled on your renderer view, etc.
 - `STSCircallPublishConfig` allows you to specify configs for publishing the local streams, it determines max video and audio bitrate, etc.
+
+
+## getVideoFrame in `STSCircallPlayerView`
+You can get an image out of the view and save it to the album. Notice: the image you get is slightly bigger than the actual stream size.
+The behavior now is different from Android, which will get the image from the stream.
