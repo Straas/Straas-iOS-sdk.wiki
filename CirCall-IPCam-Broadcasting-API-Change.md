@@ -3,6 +3,7 @@
 # 目標
 
 因為目前架構上, 一種 publish 方法會多出一組 prepare/publish method，對於 code 來說會較凌亂, 所以 refactor 以減少此負擔。
+預計版本 `0.22.0` 會上此更新。
 
 # API 更動概述
 
