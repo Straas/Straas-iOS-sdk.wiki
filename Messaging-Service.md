@@ -1,4 +1,4 @@
-StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Service.
+StraaS Messaging SDK provides basic feature to interact with StraaS Messaging Service.  
 You can read [Messaging Service Concept](https://github.com/StraaS/StraaS-web-document/wiki/Messaging-Service-Concept#chat-metadata) to get the basic idea of messaging service.
 
 ## Use StraaSMessagingSDK
