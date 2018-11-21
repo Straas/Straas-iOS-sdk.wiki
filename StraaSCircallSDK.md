@@ -1,5 +1,5 @@
 # Overview
-StraaS CirCall SDK provides a easy way to establish a video conferencing to StraaS CirCall service!
+StraaS CirCall SDK provides an easy way to establish a video conferencing to StraaS CirCall service!
 
 
 # Getting Started
