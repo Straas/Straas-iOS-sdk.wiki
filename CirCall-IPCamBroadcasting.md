@@ -5,6 +5,8 @@ StraaS CirCall SDK provides an easy way for streaming video from the IPCam to au
 * `Viewer`: Viewers can subscribe the stream from the room, then they can watch the video from the IPCam in ultra-low latency. 
 ![](https://user-images.githubusercontent.com/4215441/45870846-81910180-bdbe-11e8-9cd5-780a2441814c.png)
 
+You could read [StraaS CirCall guides](https://github.com/StraaS/StraaS-circall/wiki) for Circall basic concept first.
+
 ## Flow
 
 The figure below shows the overall CirCall sample app usage flow: ![CirCall SDK flow](https://github.com/jasonchuang/pngs/blob/master/circall_sdk_flow.png)
