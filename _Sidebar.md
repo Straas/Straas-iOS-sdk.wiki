@@ -30,7 +30,7 @@
 - [Messaging](https://github.com/StraaS/StraaS-iOS/wiki/Messaging-Service#use-chat-room)
 - [Messaging UI](https://github.com/StraaS/StraaS-iOS/wiki/Messaging-UI)
 
-## Circall
+## CirCall
 ### Single Video Call
 - [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/StraaSCircallSDK#getting-started)
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/StraaSCircallSDK#installation)
