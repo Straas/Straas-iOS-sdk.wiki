@@ -80,7 +80,7 @@ You would need to connect to a "room" to publish your local stream or subscribe 
 }];
 ```
 
-`circallToken ` is a token for accessing Circall API, you would need to get it with [Circall token API](https://cms-rc.straas.io/api/internal/docs#!/app/postApiV1AppToken) from your backend.
+`circallToken ` is a token for accessing CirCall API, you would need to get it with [CirCall token API](https://cms-rc.straas.io/api/internal/docs#!/app/postApiV1AppToken) from your backend.
 
 
 ## Publish
@@ -137,7 +137,7 @@ You would need the corresponding [role](https://github.com/StraaS/StraaS-circall
 
 ## Error Codes
 You might get the errors from the STSCircallManagerDelegate delegate method `- (void)circallManager:(STSCircallManager *)manager onError:(NSError *)error;`.    
-The file `NSError+StraaSCircallSDK.h` lists the Circall errors.
+The file `NSError+StraaSCircallSDK.h` lists the CirCall errors.
 
 ## Configs
 We provide three configs for different purposes:
