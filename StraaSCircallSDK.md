@@ -4,18 +4,18 @@ StraaS CirCall SDK provides an easy way to establish a video conferencing to Str
 
 # Getting Started
 This shows you how to start a CirCall step by step.
-You could read [StraaS CirCall guides](https://github.com/StraaS/StraaS-circall/wiki) for Circall basic concept first.
+You could read [StraaS CirCall guides](https://github.com/StraaS/StraaS-circall/wiki) for CirCall basic concept first.
 
-Circall is a video conferencing API which provides the following functionalities:
+CirCall is a video conferencing API which provides the following functionalities:
 - different people count video conferencing
     - 2p80v: 2 publishers, 80 viewers (reference for [publisher and viewer](https://github.com/StraaS/StraaS-circall/wiki#presenterviewer) ). For interactive broadcasting use case.
     - 4p: 4 publishers. For small meetings, card games.
     - 2p: 2 publishers. 1 to 1 meeting.
 - record video on the cloud  
 
-When you start to use Circall, you need to setup SDK with [Auth](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#auth).
+When you start to use CirCall, you need to setup SDK with [Auth](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#auth).
 
-After you setup SDK, Circall would need to go through this flow:
+After you setup SDK, CirCall would need to go through this flow:
 - [initialize](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#initialize): call this to get a `STSCircallManager` instance.   
 - [prepare](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#prepare): prepare your local media if you have permission granted.   
 - [connect](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Circall#connect): connect to CirCall room.   
@@ -26,7 +26,7 @@ After you setup SDK, Circall would need to go through this flow:
 ## Installation
 **Requires Swift 4.0/Xcode 9.3** or later.  
 
-Set **Build Active Architecture Only** to "Yes": Circall supports `x86_64`, `armv7`, `arm64`, but not `i386`, so for runing on simulator, you might need to set **Build Active Architecture Only** to "Yes". If you don't use Circall module, then you can set it to "NO".
+Set **Build Active Architecture Only** to "Yes": CirCall supports `x86_64`, `armv7`, `arm64`, but not `i386`, so for runing on simulator, you might need to set **Build Active Architecture Only** to "Yes". If you don't use CirCall module, then you can set it to "NO".
 
 #### CocoaPods
 Add following lines to your *Podfile*:
@@ -38,7 +38,7 @@ Then run `pod install` in the command line.
 (You might need to do `pod repo update` before `pod install`.)  
 
 ## Auth
-You need to get app token and circall token from [Authentication](https://github.com/StraaS/StraaS-circall/wiki#authentication).
+You need to get app token and CirCall token from [Authentication](https://github.com/StraaS/StraaS-circall/wiki#authentication).
 And then fulfill [client_id](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SDK-Configuration#configure-your-application) on Xcode to enable StraaS CirCall SDK.
 
 ## Initial
