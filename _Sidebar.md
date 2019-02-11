@@ -23,6 +23,7 @@
 ## Streaming
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Streaming#installation)
 - [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Streaming#getting-started)
+- [Skin Beautify Filter](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SkinBeautifyFilter)
 - [Live Streaming with Apple's ReplayKit](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Live-Streaming-with-Apple's-ReplayKit)
 
 ## Messaging
