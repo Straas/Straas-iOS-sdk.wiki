@@ -132,8 +132,7 @@ Here is the ways you can do.
   Then the `playbackTimelineView` would be showed again!
 
 ## Custom Video Quality Naming
-You can add custom video quality naming by using property `mappingForDisplayingAvailableQualityNames` in STSSDKPlayerView.h.
-There is sample code to demo how to use mappingForDisplayingAvailableQualityNames in STSPlayerViewController.m as followed:
+You can add custom video quality naming by using property `mappingForDisplayingAvailableQualityNames` in STSSDKPlayerView.h. There is sample code to demo how to use mappingForDisplayingAvailableQualityNames in STSPlayerViewController.m as followed:
 ```
 // You can uncomment the below part to see the demo of using `mappingForDisplayingAvailableQualityNames`
 
