@@ -131,6 +131,29 @@ Here is the ways you can do.
   ```
   Then the `playbackTimelineView` would be showed again!
 
+## Custom Video Quality Naming
+You can add custom video quality naming by using property `mappingForDisplayingAvailableQualityNames` in STSSDKPlayerView.h.
+There is sample code to demo how to use mappingForDisplayingAvailableQualityNames in STSPlayerViewController.m as followed:
+```
+// You can uncomment the below part to see the demo of using `mappingForDisplayingAvailableQualityNames`
+
+self.playerView.mappingForDisplayingAvailableQualityNames = ^NSArray<NSString *> *(NSArray<NSString *> * _Nonnull qualityNames) {
+    NSMutableArray *newQualityNames = [[NSMutableArray alloc] init];
+    for (NSString *qualityName in qualityNames) {
+        if ([qualityName isEqualToString:@"auto"]) {
+            [newQualityNames addObject:NSLocalizedString(@"Auto", @"Auto")];
+        } else if ([qualityName isEqualToString:@"240p"]) {
+            [newQualityNames addObject:NSLocalizedString(@"Normal Quality", @"Normal Quality")];
+        } else if ([qualityName isEqualToString:@"360p"]) {
+            [newQualityNames addObject:NSLocalizedString(@"High Quality", @"High Quality")];
+        }
+    }
+
+    return [newQualityNames copy];
+};
+```
+
+
 
 ## Play a Stream in the Background
 
