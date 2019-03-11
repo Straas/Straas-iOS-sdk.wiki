@@ -4,6 +4,8 @@ For beautifying skin, you can use the class `STSSkinBeautifyFilter` or create yo
 This is an example of initializing a proper `GPUImageFilterGroup`.
 ```
 // STSStreamingViewController.m
+self.skinBeautifyFilter = [STSSkinBeautifyFilter filter];
+
 GPUImageFilterGroup *filterGroup = [[GPUImageFilterGroup alloc] init];
 [filterGroup addFilter:self.skinBeautifyFilter];
 [filterGroup setInitialFilters:@[self.skinBeautifyFilter]];
