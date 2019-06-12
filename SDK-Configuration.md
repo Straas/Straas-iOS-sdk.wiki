@@ -35,3 +35,14 @@ Then configure your application with following code.
     // If success, StraaS iOS SDK are ready to use.
 }];
 ```
+
+You may need to change the `JWT` and `chatroomName` to an empty string (as a guest user) to test the app you created
+``` 
+- (NSString *)JWT {
+    return @"";
+}
+
+- (NSString *)chatroomName {
+    return @"";
+}
+```
