@@ -24,7 +24,7 @@ Then run `pod install` in the command line.
 ## Play a Low Latency Live Stream
 You should read [StraaS Player SDK](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk) first for the basic knowledge of [playing a stream](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#live).
 
-You could call the method `loadLiveWithId: lowLatencyFirst:` in [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) to play a low latency live with `lowLatencyFirst` and prepare your own `STSLowLatencyPlayer` manually in advance. For example:
+You could call the method `loadLiveWithId: lowLatency:` in [`STSSDKPlayerView`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html) to play a low latency live with setting `lowLatency` to true and prepare your own `STSLowLatencyPlayer` manually in advance. For example:
 
 ```objC
 
@@ -32,11 +32,11 @@ You could call the method `loadLiveWithId: lowLatencyFirst:` in [`STSSDKPlayerVi
     STSSDKPlayerView * playerView = [STSSDKPlayerView new];
     playerView.liveEventDelegate = self;
     playerView.delegate = self;
-    [playerView setupLowLatencyPlayerIfNecessary:lowLatencyFirst];
-    [playerView loadLiveWithId:@"<#the_Live_id_you_want_to_play#>" lowLatencyFirst:lowLatencyFirst];
+    [playerView setupLowLatencyPlayerIfNecessary:lowLatency];
+    [playerView loadLiveWithId:@"<#the_Live_id_you_want_to_play#>" lowLatency:lowLatency];
 }
- - (void)setupLowLatencyPlayerIfNecessary:(BOOL)lowLatencyFirst {
-     if (lowLatencyFirst && !self.playerView.lowLatencyPlayer) {
+ - (void)setupLowLatencyPlayerIfNecessary:(BOOL)lowLatency {
+     if (lowLatency && !self.playerView.lowLatencyPlayer) {
          STSLowLatencyPlayer * lowLatencyPlayer = [STSLowLatencyPlayer new];
          self.playerView.lowLatencyPlayer = (id<STSPlayerPlayback>)lowLatencyPlayer;
      }
