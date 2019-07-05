@@ -4,7 +4,7 @@ StraaS PlayerLowLatencyExtension SDK is an extension for [StraaS player library]
 ## Installation
 **Requires Swift 4.0/Xcode 9.3** or later.
 
-If you need Swift 3.x/Xcode 9.2(or eariler) use the v0.13.0.  
+If you need Swift 3.x/Xcode 9.2(or earlier) use the v0.13.0.  
 
 #### CocoaPods
 
@@ -35,8 +35,8 @@ You could call the method `loadLiveWithId: lowLatency:` in [`STSSDKPlayerView`](
     [playerView setupLowLatencyPlayerIfNecessary:lowLatency];
     [playerView loadLiveWithId:@"<#the_Live_id_you_want_to_play#>" lowLatency:lowLatency];
 }
- - (void)setupLowLatencyPlayerIfNecessary:(BOOL)lowLatency {
-     if (lowLatency && !self.playerView.lowLatencyPlayer) {
+ - (void)setupLowLatencyPlayerIfNecessary:(BOOL)isLowLatency {
+     if (isLowLatency && !self.playerView.lowLatencyPlayer) {
          STSLowLatencyPlayer * lowLatencyPlayer = [STSLowLatencyPlayer new];
          self.playerView.lowLatencyPlayer = (id<STSPlayerPlayback>)lowLatencyPlayer;
      }
