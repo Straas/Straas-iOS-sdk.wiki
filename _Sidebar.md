@@ -14,7 +14,7 @@
 - [Custom UI](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#custom-ui)
 - [Play a Stream In The Background](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#play-a-stream-in-the-background)
 - [Live DVR](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#live-dvr)
-- [Live DVR](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#addtional-functions)
+- [Addtional Functions](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Player-sdk#addtional-functions)
 
 ## PlayerLowLatencyExtension
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/PlayerLowLatencyExtension#installation)
