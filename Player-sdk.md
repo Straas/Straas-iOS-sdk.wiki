@@ -223,3 +223,23 @@ DVR playback will only be available for a limited amount of time after the live 
     * Call `STSSDKPlayerView`'s  [`seekToTime:`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html#/c:objc(cs)STSSDKPlayerView(im)seekToTime:) method to implement seek feature.
 
     * Call  `STSSDKPlayerView`'s  [`playAtLiveEdge`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html#/c:objc(cs)STSSDKPlayerView(im)playAtLiveEdge) method when users want to seek the current playback position back to the real-time coverage of live(Live).
+
+## Log Location 
+
+You can log the location information for latter analysis by using the `location` property in `STSSDKPlayerView.h`.
+```
+ /**
+  *  The geolocation data will be logged when a video/live is playing.
+  *  The logged data could be downloaded later via CMS API.
++ *  Only latitude and longitude in CLLocation will be logged for now. These two values will be rounded down to eighth decimal place.
+  */
+ @property (nonatomic, strong, nullable) CLLocation *location;
+
+```
+
+You can follow the example to update location:
+```
+- (void)locationManager:(CLLocationManager *)manager didUpdateLocations:(NSArray<CLLocation *> *)locations {
+    self.playerView.location = locations.lastObject;
+}
+```
