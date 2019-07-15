@@ -224,8 +224,9 @@ DVR playback will only be available for a limited amount of time after the live 
 
     * Call  `STSSDKPlayerView`'s  [`playAtLiveEdge`](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html#/c:objc(cs)STSSDKPlayerView(im)playAtLiveEdge) method when users want to seek the current playback position back to the real-time coverage of live(Live).
 
-## Log Location 
+## Additional Functions
 
+#### Log Location 
 You can log the location information for usage analysis by using the `location` property in `STSSDKPlayerView.h`.
 
 You can follow the example to update location:
