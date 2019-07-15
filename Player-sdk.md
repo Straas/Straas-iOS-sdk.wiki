@@ -226,16 +226,7 @@ DVR playback will only be available for a limited amount of time after the live 
 
 ## Log Location 
 
-You can log the location information for analysis by using the `location` property in `STSSDKPlayerView.h`.
-```
- /**
-  *  The geolocation data will be logged when a video/live is playing.
-  *  The logged data could be downloaded later via CMS API.
-+ *  Only latitude and longitude in CLLocation will be logged for now. These two values will be rounded down to eighth decimal place.
-  */
- @property (nonatomic, strong, nullable) CLLocation *location;
-
-```
+You can log the location information for usage analysis by using the `location` property in `STSSDKPlayerView.h`.
 
 You can follow the example to update location:
 ```
