@@ -226,7 +226,7 @@ DVR playback will only be available for a limited amount of time after the live 
 
 ## Log Location 
 
-You can log the location information for latter analysis by using the `location` property in `STSSDKPlayerView.h`.
+You can log the location information for analysis by using the `location` property in `STSSDKPlayerView.h`.
 ```
  /**
   *  The geolocation data will be logged when a video/live is playing.
