@@ -227,7 +227,7 @@ DVR playback will only be available for a limited amount of time after the live 
 ## Additional Functions
 
 #### Log Location 
-You can log the location information for usage analysis by using the `location` property in `STSSDKPlayerView.h`.
+You can log the location information for usage analysis by using the [location](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/Classes/STSSDKPlayerView.html#/c:objc(cs)STSSDKPlayerView(py)location) property in `STSSDKPlayerView.h`.
 
 You can follow the example to update location:
 ```
