@@ -24,7 +24,7 @@
 ## Streaming
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Streaming#installation)
 - [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Streaming#getting-started)
-- [Skin Beautify Filter](https://github.com/StraaS/StraaS-iOS-sdk/wiki/SkinBeautifyFilter)
+- [Skin Beautify Filter](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Streaming#skinbeautifyfilter)
 
 ## Messaging
 - [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/Messaging-Installation)
