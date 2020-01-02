@@ -31,20 +31,9 @@
 - [Messaging](https://github.com/StraaS/StraaS-iOS/wiki/Messaging-Service#use-chat-room)
 - [Messaging UI](https://github.com/StraaS/StraaS-iOS/wiki/Messaging-UI)
 
-## CirCall
-### Single Video Call
-- [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/StraaSCircallSDK#getting-started)
-- [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/StraaSCircallSDK#installation)
-
-### IPCam Broadcasting
-- [Overview](https://github.com/StraaS/StraaS-iOS-sdk/wiki/CirCall-IPCamBroadcasting#overview)
-- [Getting Started](https://github.com/StraaS/StraaS-iOS-sdk/wiki/CirCall-IPCamBroadcasting#getting-started)
-- [Installation](https://github.com/StraaS/StraaS-iOS-sdk/wiki/CirCall-IPCamBroadcasting#installation)
-
 ## Frameworks Documents
 - [StraaSCoreSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSCoreSDK/)
 - [StraaSPlayerSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/)
 - [StraaSPlayerLowLatencyExtensionSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerLowLatencyExtensionSDK/)
 - [StraaSMessagingSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/)
 - [StraaSStreamingSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK/)
-- [StraaSCircallSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/)
