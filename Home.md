@@ -24,10 +24,6 @@ StraaS iOS Frameworks:
 
   Provides an easy way to establish a Real-Time streaming to StraaS!
 
-- **[StraaSCircallSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSCircallSDK/)**
-
-  Provides video-conferencing that is easy to use.
-
 
 If you need the sdks of other platforms:
 * [StraaS-web-document](https://github.com/StraaS/StraaS-web-document/wiki)
