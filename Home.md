@@ -1,31 +1,31 @@
-<img src="https://event.livehouse.in/straas.io/admintool/images/logo.svg" width="300">
+<img src="https://straas.io/images/Straas-logo.png" height="100">
 
 This wiki guides you to use StraaS iOS SDK.
 
 
-StraaS iOS Frameworks:
-- **[StraaSCoreSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSCoreSDK/)**
+Straas iOS Frameworks:
+- **[StraaSCoreSDK.framework](https://straas.github.io/Straas-iOS-sdk/StraaSCoreSDK/)**
 
   Core and shared modules for StraaS-iOS-SDK.
 
-- **[StraaSPlayerSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerSDK/)**
+- **[StraaSPlayerSDK.framework](https://straas.github.io/Straas-iOS-sdk/StraaSPlayerSDK/)**
 
   Media browser and playback.
 
-- **[StraaSPlayerLowLatencyExtensionSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSPlayerLowLatencyExtensionSDK/)**
+- **[StraaSPlayerLowLatencyExtensionSDK.framework](https://straas.github.io/Straas-iOS-sdk/StraaSPlayerLowLatencyExtensionSDK/)**
 
   Low latency live playback
 
-- **[StraaSMessagingSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSMessagingSDK/)**
+- **[StraaSMessagingSDK.framework](https://straas.github.io/Straas-iOS-sdk/StraaSMessagingSDK/)**
 
   Messaging Service framework for **Realtime Chat Room**
 
-- **[StraaSStreamingSDK.framework](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK/)**
+- **[StraaSStreamingSDK.framework](https://straas.github.io/Straas-iOS-sdk/StraaSStreamingSDK/)**
 
-  Provides an easy way to establish a Real-Time streaming to StraaS!
+  Provides an easy way to establish a Real-Time streaming to Straas!
 
 
 If you need the sdks of other platforms:
-* [StraaS-web-document](https://github.com/StraaS/StraaS-web-document/wiki)
-* [StraaS-android-sdk](https://github.com/StraaS/StraaS-android-sdk-sample)
-* [StraaS-web-messaging](https://github.com/StraaS/StraaS-web-messaging)
+* [Straas-web-document](https://github.com/Straas/Straas-web-document/wiki)
+* [Straas-android-sdk](https://github.com/Straas/Straas-android-sdk-sample)
+* [Straas-web-messaging](https://github.com/Straas/Straas-web-messaging)
