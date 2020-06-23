@@ -1,6 +1,6 @@
 ## Overview
-StraaS Streaming SDK provides an easy way to establish a Real-Time streaming to StraaS!
-New Streaming module is based on Metal instead of OpenGL compared to the previous version. Please upgrade to this version since Apple has [deprecated] OpenGL already.
+StraaS Streaming SDK provides an easy way to establish a Real-Time streaming to StraaS!  
+New Streaming module is based on Metal instead of OpenGL compared to the previous version. Please upgrade to this version since Apple has [deprecated] OpenGL already.  
 
 ## Installation
 **Requires Swift 5.0/Xcode 11.5** or later.
@@ -10,7 +10,7 @@ New Streaming module is based on Metal instead of OpenGL compared to the previou
 Add following lines to your *Podfile*:
 
 ```
-pod 'StraaS-iOS-SDK/Streaming'
+pod 'StraaS-iOS-SDK/Streaming', '~> 1.0.0-beta' 
 ```
 
 Then run `pod install` in the command line.  
