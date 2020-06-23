@@ -98,8 +98,6 @@ streamingManager.delegate = self
 
 After prepare succeeds, you will be able to start streaming by the two steps below
 
-#### One-Step Flow
-
 - Use createLiveEvent to create a live event, and then use `startStreamingWithLiveId` to start streaming by live event id.
 ```swift
 // LiveViewController.swift
