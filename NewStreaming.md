@@ -26,52 +26,64 @@ StraaS Streaming SDK needs the permission of the camera and the microphone. You 
 ### Initialize
 After successfully configured application, create a StreamingManager instance directly.
 
-``` objc
-NSString * JWT;
-STSStreamingManager *streamingManager = [STSStreamingManager streamingManagerWithJWT:JWT];
+``` swift
+self.streamingManager = StreamingManager.getInstance(with: self.memberJWT)
 ```
 *JWT* is the broadcaster's member token. Each logged-in StraaS member has a JWT as user identity.
 ([How to get a JWT](https://github.com/StraaS/StraaS-web-document/wiki/Authentication#get-a-member-token))
 
-STSStreamingManager instance methods execute asynchronously. Delegate method or handler block will be called when operation completed.
+StreamingManager instance methods execute asynchronously. Delegate method or handler block will be called when operation completed.
 
 ### Preparation
 
-After getting a streaming manager, you should call [`prepareWithPreviewView:configuration:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK/Classes/STSStreamingManager.html#/c:objc(cs)STSStreamingManager(im)prepareWithPreviewView:configuration:success:failure:) method to put configuration
+After getting a streaming manager, you should call `prepare` method to put configuration
 in the streaming manager before starting to stream.
 
-``` objc
-UIView *yourPreviewView = [UIView view];
+``` swift
+@IBOutlet private weak var previewView: MTHKView?
 
-UIInterfaceOrientation theOrientationYouWant = UIDeviceOrientationPortrait;
-STSStreamingPrepareConfig * configuration = [STSStreamingPrepareConfig new];
-config.outputImageOrientation = theOrientationYouWant;
-config.targetOutputSize = CGSizeMake(kSTSStreamingVideoWidth, kSTSStreamingVideoHeight);
-[self.streamingManager prepareWithPreviewView:self.previewView
-                                configuration:configuration
-                                      success:^(CGSize outputVideoSize){
-                                      }
-                                      failure:^(NSError * error) {
-                                      }];
+private func prepare() {
+   	let config = STSStreamingPrepareConfig()
+	config.outputImageOrientation = UIApplication.shared.statusBarOrientation
+	config.targetOutputSize = CGSize(width: 375, height: 667) // the output size you want
+
+	streamingManager.prepare(previewView: self.previewView!, configuration: config, success: { [weak self] (outputSize) in
+	    self?.startButton.isEnabled = true
+	    self?.settingView.isHidden = false
+	    print("prepare success with output size: \(NSCoder.string(for: outputSize))")
+	}, failure: { [weak self] (error) in
+	    self?.startButton.isEnabled = false
+	    self?.settingView.isHidden = true
+
+	    let errorMessage = "prepare failed with error: \(error.localizedDescription)"
+	    self?.onError(with: "error", errorMessage: errorMessage)
+	})
+}
 ```
 
-previewView is a UIView where you want to preview the live stream.
+previewView is a MTHKView where you want to preview the live stream.
 
 If you do not want to set outputSize directly, you can set `fitAllCamera` and `maxResolution` instead. The streaming manager will auto calculate the output size according to the aspect ratio of the preview view and these parameters.
-``` objc
-UIView *yourPreviewView = [UIView view];
+``` swift
+@IBOutlet private weak var previewView: MTHKView?
 
-UIInterfaceOrientation theOrientationYouWant = UIDeviceOrientationPortrait;
-STSStreamingPrepareConfig * configuration = [STSStreamingPrepareConfig new];
-config.fitAllCamera = YES;
-config.maxResolution = STSStreamingResolution720p;
-config.targetOutputSize = CGSizeMake(kSTSStreamingVideoWidth, kSTSStreamingVideoHeight);
-[self.streamingManager prepareWithPreviewView:yourPreviewView
-                                configuration:configuration
-                                      success:^(CGSize outputVideoSize){
-                                      }
-                                      failure:^(NSError * error) {
-                                      }];
+private func prepare() {
+   	let config = STSStreamingPrepareConfig()
+	config.outputImageOrientation = UIApplication.shared.statusBarOrientation
+	config.targetOutputSize = CGSize(width: 375, height: 667) // the output size you want
+
+	streamingManager.prepare(previewView: self.previewView!, configuration: config, success: { [weak self] (outputSize) in
+	    self?.startButton.isEnabled = true
+	    self?.settingView.isHidden = false
+	    print("prepare success with output size: \(NSCoder.string(for: outputSize))")
+	}, failure: { [weak self] (error) in
+	    self?.startButton.isEnabled = false
+	    self?.settingView.isHidden = true
+
+	    let errorMessage = "prepare failed with error: \(error.localizedDescription)"
+	    self?.onError(with: "error", errorMessage: errorMessage)
+	})
+}
 ```
 
 ### Start streaming
