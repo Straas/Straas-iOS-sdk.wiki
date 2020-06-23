@@ -2,9 +2,7 @@
 StraaS Streaming SDK provides an easy way to establish a Real-Time streaming to StraaS!
 
 ## Installation
-**Requires Swift 4.0/Xcode 9.3** or later.
-
-If you need Swift 3.x/Xcode 9.2(or eariler) use the v0.13.0.  
+**Requires Swift 5.0/Xcode 11.5** or later.
 
 #### CocoaPods
 
@@ -26,7 +24,7 @@ Then run `pod install` in the command line.
 StraaS Streaming SDK needs the permission of the camera and the microphone. You must add the **NSCameraUsageDescription** and **NSMicrophoneUsageDescription** key in your app's Info.plist to access the device's camera in iOS 10.0 and later.
 
 ### Initialize
-After successfully configured application, create an STSStreamingManager instance directly.
+After successfully configured application, create a StreamingManager instance directly.
 
 ``` objc
 NSString * JWT;
