@@ -1,6 +1,7 @@
 ## Overview
 StraaS Streaming SDK provides an easy way to establish a Real-Time streaming to StraaS!  
-New Streaming module is based on Metal instead of OpenGL compared to the previous version. Please upgrade to this version since Apple has [deprecated] OpenGL already.  
+New Streaming module is based on Metal instead of OpenGL compared to the previous version. Please upgrade to this version since Apple has [deprecated] OpenGL already.   
+The version starts at `1.0.0-beta`.  
 
 ## Installation
 **Requires Swift 5.0/Xcode 11.5** or later.
@@ -142,7 +143,7 @@ private func stopStreaming() {
 See [API Document](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK) for more details.
 
 ### Get StreamStatsReport
-- To get StreamStatsReport, you can call `getStreamingInfo(with liveId: String, success:@escaping ((_ streamingInfo: STSStreamingInfo)->()), failure:@escaping  ((_ error: NSError)->()))` to retrieve the current stream statistics such as bitrate and fps from StreamStatsReport. You could use Handler to update streaming statistics periodically if you want.
+- To get StreamStatsReport, you can call `getStreamingInfo` to retrieve the current stream statistics such as bitrate and fps from StreamStatsReport. You could use Handler to update streaming statistics periodically if you want.
 - Alternatively, you could set `STSStreamingManagerDelegate` to receive `streamingManager(_ : StreamingManager, didUpdate statsReport: STSStreamingStatsReport)` callback.
 ```swift
 streamingManager.delegate = self
