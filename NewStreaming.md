@@ -69,8 +69,8 @@ If you do not want to set outputSize directly, you can set `fitAllCamera` and `m
 
 private func prepare() {
    	let config = STSStreamingPrepareConfig()
-	config.outputImageOrientation = UIApplication.shared.statusBarOrientation
-	config.targetOutputSize = CGSize(width: 375, height: 667) // the output size you want
+        config.maxResolution = .resolution720p
+        config.fitAllCamera = false
 
 	streamingManager.prepare(previewView: self.previewView!, configuration: config, success: { [weak self] (outputSize) in
 	    self?.startButton.isEnabled = true
@@ -86,82 +86,62 @@ private func prepare() {
 }
 ```
 
+### STSStreamingManagerDelegate
+You can use [STSStreamingManagerDelegate](https://straas.github.io/Straas-iOS-sdk/StraaSStreamingSDK/Protocols/STSStreamingManagerDelegate.html) to add delegate about error and stream statistics update.
+
+```swift
+// LiveViewController.swift
+streamingManager.delegate = self
+```
+
 ### Start streaming
 
-After successfully preparing, you will be able to start your stream.
+After prepare succeeds, you will be able to start streaming by the two steps below
 
 #### One-Step Flow
 
-``` objc
-NSString *title = @"The title of the live event";
-NSString *synopsis = @"The synopsis of the live event";
-NSString *JWT = @"The member token you get from the server."
-
-STSStreamingLiveEventConfig * configuration =
-[STSStreamingLiveEventConfig liveEventConfigWithTitle:title listed:YES];
-confguration.synopsis = synopsis;
-// Set the live event category.
-// confguration.categoryId = <#CATEGORY_ID_OF_LIVE_EVET#>
-// Set the tags of the live event.
-// confguration.tags = @[@"<#ANY_TAGS#>"];
-[self.streamingManager startStreamingWithConfguration:configuration success:^(NSString * liveId) {
-} failure:^(NSError * error, NSString * liveId){
-}];
+- Use createLiveEvent to create a live event, and then use `startStreamingWithLiveId` to start streaming by live event id.
+```swift
+// LiveViewController.swift
+private func startStreamingWithTitle(_ title: String) {
+    let configuration = STSStreamingLiveEventConfig(title: trimmedTitle, listed: true)
+    streamingManager.createLiveEvent(with: configuration, success: { [weak self] (liveId) in
+        self?.startStreamingWithLiveId(liveId)
+    }) { [weak self] (error, liveId) in
+        // error handling
+    }
+}
 ```
 
-#### Two-Step Flow
-
-If you need to get the live event id before streaming starts, you can create a live by calling [`createLiveEventConfguration:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK/Classes/STSStreamingManager.html#/c:objc(cs)STSStreamingManager(im)createLiveEventConfguration:success:failure:) method first.
-
-``` objc
-NSString *title = @"The title of the live event";
-NSString *synopsis = @"The synopsis of the live event";
-NSString *JWT = @"The member token you get from sever."
-
-STSStreamingLiveEventConfig * configuration =
-[STSStreamingLiveEventConfig liveEventConfigWithTitle:title listed:YES];
-confguration.synopsis = synopsis;
-// Set the live event category.
-// confguration.categoryId = <#CATEGORY_ID_OF_LIVE_EVET#>
-// Set the tags of the live event.
-// confguration.tags = @[@"<#ANY_TAGS#>"];
-
-[self.streamingManager createLiveEventConfguration:configuration success:^(NSString * liveId) {
-} failure:^(NSError * error, NSString * liveId){
-}];
+- Create a live event on CMS, and then use `startStreamingWithStreamKey` to start streaming by streamKey.
+```swift
+// LiveViewController.swift
+private func startStreamingWithStreamKey(_ streamKey: String) {
+    streamingManager.startStreamingWithStreamKey(streamKey, success: { [weak self] in
+        print("Did start streaming with given stream key.")
+        self?.didStartStreaming()
+    }, failure: { [weak self] (error) in
+        // error handling
+    })
+}
 ```
-Then start streaming by calling [`startStreamingWithliveId:success:failure:`](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK/Classes/STSStreamingManager.html#/c:objc(cs)STSStreamingManager(im)startStreamingWithliveId:success:failure:) method.
 
-```objc
-NSString * liveId; //The liveId you get from the success block of `createLiveEventConfguration:success:failure:`.
-[self.streamingManager startStreamingWithliveId:liveId success:^ {
-} failure:^(NSError * error){
-}];
-```
 ### Stop streaming
 
 You can call `stopStreaming` to stop streaming and preview.
 
-``` objc
-[streamingManager stopStreamingWithSuccess:^(NSString * liveId) {
-} failure:^(NSError * error, NSString * liveId) {
-}];
+```swift
+private func stopStreaming() {
+    self.streamingManager.stopStreaming(with: { [weak self] (liveId) in
+        // UI update
+    }) { [weak self] (error, liveId) in
+        // error handling
+    }
+}
 ```
 
 See [API Document](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK) for more details.
 
-## SkinBeautifyFilter
-Streaming module is able to smooth and whitening faces on video.
-For beautifying skin, you can use the class `STSSkinBeautifyFilter` or create your own filter, and then set it on property `GPUImageFilterGroup *filterGroup` in `STSStreamingManager.h`.
-
-This is an example of initializing a proper `STSSkinBeautifyFilter` and `GPUImageFilterGroup`.
-```
-// STSStreamingViewController.m
-self.skinBeautifyFilter = [STSSkinBeautifyFilter filter];
-
-GPUImageFilterGroup *filterGroup = [[GPUImageFilterGroup alloc] init];
-[filterGroup addFilter:self.skinBeautifyFilter];
-[filterGroup setInitialFilters:@[self.skinBeautifyFilter]];
-[filterGroup setTerminalFilter:self.skinBeautifyFilter];
-self.skinBeautifyFilterGroup = filterGroup;
-```
+### Get StreamStatsReport
+- To get StreamStatsReport, you can call getStreamStatsReport() to retrieve the current stream statistics such as bitrate and fps from StreamStatsReport. You could use Handler to update streaming statistics periodically if you want.
+- Alternatively, you could use addEventListener() to subscribe onStreamStatsReportUpdate event and listen to the update of stream statistics report automatically, see Set listener for more details.
