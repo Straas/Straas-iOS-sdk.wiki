@@ -141,5 +141,10 @@ private func stopStreaming() {
 See [API Document](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK) for more details.
 
 ### Get StreamStatsReport
-- To get StreamStatsReport, you can call getStreamStatsReport() to retrieve the current stream statistics such as bitrate and fps from StreamStatsReport. You could use Handler to update streaming statistics periodically if you want.
-- Alternatively, you could use addEventListener() to subscribe onStreamStatsReportUpdate event and listen to the update of stream statistics report automatically, see Set listener for more details.
+- To get StreamStatsReport, you can call `getStreamingInfo(with liveId: String, success:@escaping ((_ streamingInfo: STSStreamingInfo)->()), failure:@escaping  ((_ error: NSError)->()))` to retrieve the current stream statistics such as bitrate and fps from StreamStatsReport. You could use Handler to update streaming statistics periodically if you want.
+- Alternatively, you could set `STSStreamingManagerDelegate` to receive `streamingManager(_ : StreamingManager, didUpdate statsReport: STSStreamingStatsReport)` callback.
+```swift
+streamingManager.delegate = self
+```
+
+You can see API document for more details.
