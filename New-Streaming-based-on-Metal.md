@@ -1,6 +1,7 @@
 ## Overview
 - StraaS Streaming SDK provides an easy way to establish a Real-Time streaming to StraaS!  
 - New Streaming module is based on Metal instead of OpenGL compared to the previous version. Please upgrade to this version since Apple has [deprecated] OpenGL already.   
+- The main class is `StreamingManager` and the demo view controller is `STSNewStreamingViewController.swift`.  
 - The version starts at `1.0.0-beta`.  
 
 ## Installation
