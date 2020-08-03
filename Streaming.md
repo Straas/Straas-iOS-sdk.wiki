@@ -140,7 +140,7 @@ You can call `stopStreaming` to stop streaming and preview.
 
 See [API Document](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK) for more details.
 
-## Show the `bitrate` to Indicate the Network Condition
+## Conforms to `STSStreamingManagerDelegate`
 
 We can observe the streaming statistics and errors by [STSStreamingManagerDelegate](https://straas.github.io/Straas-iOS-sdk/StraaSStreamingSDK/Protocols/STSStreamingManagerDelegate.html).
 In some bad network situations, if the bitrate is too low, then the player may not receive enough video frames to display.
