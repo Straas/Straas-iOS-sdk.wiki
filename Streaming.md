@@ -140,6 +140,33 @@ You can call `stopStreaming` to stop streaming and preview.
 
 See [API Document](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK) for more details.
 
+## Show the `bitrate` to Indicate the Network Condition
+
+We can observe the streaming statistics and errors by [STSStreamingManagerDelegate](https://straas.github.io/Straas-iOS-sdk/StraaSStreamingSDK/Protocols/STSStreamingManagerDelegate.html).
+In some bad network situations, if the bitrate is too low, then the player may not receive enough video frames to display.
+
+Here is the sample code to adopt the protocol:
+```
+#pragma mark - STSStreamingManagerDelegate
+
+- (void)streamingManager:(STSStreamingManager *)streamingManager
+                 onError:(NSError *)error
+                  liveId:(NSString * _Nullable)liveId
+{
+    NSString * errorTitle = @"STSStreamingManager encounters an error.";
+    NSString * errorMsg = [NSString stringWithFormat: @"Error: %@.\nLive id = %@", error, liveId];
+    [self onErrorWithTitle:errorTitle message:errorMsg];
+}
+
+- (void)streamingManager:(STSStreamingManager *)streamingManager didUpdateStreamingStatsReport:(STSStreamingStatsReport *)statsReport {
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self updateUIWithBitrate:statsReport.currentBitrate];
+        [self updateUIWithFPS:statsReport.currentFPS];
+    });
+}
+```
+
+
 ## SkinBeautifyFilter
 Streaming module is able to smooth and whitening faces on video.
 For beautifying skin, you can use the class `STSSkinBeautifyFilter` or create your own filter, and then set it on property `GPUImageFilterGroup *filterGroup` in `STSStreamingManager.h`.
