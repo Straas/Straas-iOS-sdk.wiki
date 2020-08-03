@@ -155,13 +155,13 @@ Here is the sample code to adopt the protocol:
 {
     NSString * errorTitle = @"STSStreamingManager encounters an error.";
     NSString * errorMsg = [NSString stringWithFormat: @"Error: %@.\nLive id = %@", error, liveId];
-    [self onErrorWithTitle:errorTitle message:errorMsg];
+    [self onErrorWithTitle:errorTitle message:errorMsg]; // show the error on UI
 }
 
 - (void)streamingManager:(STSStreamingManager *)streamingManager didUpdateStreamingStatsReport:(STSStreamingStatsReport *)statsReport {
     dispatch_async(dispatch_get_main_queue(), ^{
-        [self updateUIWithBitrate:statsReport.currentBitrate];
-        [self updateUIWithFPS:statsReport.currentFPS];
+        [self updateUIWithBitrate:statsReport.currentBitrate]; // show the bitrate on UI
+        [self updateUIWithFPS:statsReport.currentFPS]; // show the current FPS on UI
     });
 }
 ```
