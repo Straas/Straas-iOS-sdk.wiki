@@ -142,7 +142,7 @@ See [API Document](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK) f
 
 ## Conforms to `STSStreamingManagerDelegate`
 
-We can observe the streaming statistics and errors by [STSStreamingManagerDelegate](https://straas.github.io/Straas-iOS-sdk/StraaSStreamingSDK/Protocols/STSStreamingManagerDelegate.html).
+You can observe the streaming statistics and errors by [STSStreamingManagerDelegate](https://straas.github.io/Straas-iOS-sdk/StraaSStreamingSDK/Protocols/STSStreamingManagerDelegate.html).
 In some bad network situations, if the bitrate is too low, then the player may not receive enough video frames to display.
 
 Here is the sample code to adopt the protocol:
