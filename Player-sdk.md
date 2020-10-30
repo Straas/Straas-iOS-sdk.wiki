@@ -238,5 +238,4 @@ You can follow the example to update location:
 
 ## Player Errors  
 
-You can get the errors from `-(void)playerView:(STSSDKPlayerView *)playerView error:(NSError *)error;` and reference this `Player Errors` document.  
-[Player Errors](https://github.com/Straas/Straas-iOS-sdk/wiki/Player-Errors)
+You can get the errors from `-(void)playerView:(STSSDKPlayerView *)playerView error:(NSError *)error;` and reference this `Player Errors` document: [Player Errors](https://github.com/Straas/Straas-iOS-sdk/wiki/Player-Errors)
