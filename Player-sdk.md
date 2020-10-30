@@ -238,4 +238,4 @@ You can follow the example to update location:
 
 #### Player Errors  
 
-[Player Errors]
+[Player Errors](https://github.com/Straas/Straas-iOS-sdk/wiki/Player-Errors)
