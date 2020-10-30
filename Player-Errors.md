@@ -1,6 +1,6 @@
 ## How to Receive Errors in STSSDKPlayerView
 
-When you call `loadVideo/loadLive/loadPlaylist` in the Player module, you may encounter various errors, you can receive there by setting a delegate conforms to `STSPlayerPlaybackEventDelegate` and using the delegate function `(void)playerView:(STSSDKPlayerView *)playerView error:(NSError *)error;` to retrieve `NSError` and `STSPlayerErrorCode` and reference the [error code document](https://straas.github.io/Straas-iOS-sdk/StraaSPlayerSDK/Enums/STSPlayerErrorCode.html).
+When you call `loadVideo/loadLive/loadPlaylist` in the Player module, you may encounter various errors, you can receive there by setting a delegate conforms to `STSPlayerPlaybackEventDelegate` and using the delegate function `-(void)playerView:(STSSDKPlayerView *)playerView error:(NSError *)error;` to retrieve `NSError` and `STSPlayerErrorCode` and reference the [error code document](https://straas.github.io/Straas-iOS-sdk/StraaSPlayerSDK/Enums/STSPlayerErrorCode.html).
 
 Here are the error types:
 
