@@ -234,10 +234,8 @@ You can follow the example to update location:
 - (void)locationManager:(CLLocationManager *)manager didUpdateLocations:(NSArray<CLLocation *> *)locations {
     self.playerView.location = locations.lastObject;
 }
+```
 
-#### Player Errors
+#### Player Errors  
 
 [Player Errors]
-
-
-```
