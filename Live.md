@@ -1,18 +1,18 @@
 ## Overview
-- StraaS Streaming SDK provides an easy way to establish a Real-Time streaming to StraaS!  
-- New Streaming module is based on Metal instead of OpenGL compared to the previous version. Please upgrade to this version since Apple has [deprecated] OpenGL already.   
-- The main class is `StreamingManager` and the demo view controller is `STSNewStreamingViewController.swift`.  
-- The version starts at `1.0.0-beta`.  
+- StraaS Live SDK provides an easy way to establish a Real-Time streaming to StraaS!
+- Live SDK is the successor of the Streaming SDK, based on Apple's Metal GPU API instead of OpenGL compared to the previous version.
+- Streaming SDK will stop major updates. Because Apple has deprecated OpenGL already, you should consider migrate quickly if still using Streaming SDK.
+- Live SDK is developed by Swift. Full support for Objective-C, but more recommended using Swift.
 
 ## Installation
-**Requires Swift 5.0/Xcode 11.5** or later.
+**Requires Swift 5.0/Xcode 12.2** or later.
 
 #### CocoaPods
 
 Add following lines to your *Podfile*:
 
 ```
-pod 'StraaS-iOS-SDK/Streaming', '~> 1.0.0-beta' 
+pod 'StraaS-iOS-SDK/Live', '~> 1.0.0-beta' 
 ```
 
 Then run `pod install` in the command line.  
@@ -24,10 +24,10 @@ Then run `pod install` in the command line.
 
 ### Permission
 
-StraaS Streaming SDK needs the permission of the camera and the microphone. You must add the **NSCameraUsageDescription** and **NSMicrophoneUsageDescription** key in your app's Info.plist to access the device's camera in iOS 10.0 and later.
+StraaS Live SDK needs the permission of the camera and the microphone. You must add the **NSCameraUsageDescription** and **NSMicrophoneUsageDescription** key in your app's Info.plist to access the device's camera in iOS 10.0 and later.
 
 ### Initialize
-After successfully configured application, create a StreamingManager instance directly.
+After successfully configured application, create a STSLiveManager instance directly.
 
 ``` swift
 self.streamingManager = StreamingManager.getInstance(with: self.memberJWT)
