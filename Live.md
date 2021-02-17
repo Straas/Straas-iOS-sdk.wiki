@@ -1,8 +1,8 @@
 ## Overview
-- StraaS Live SDK provides an easy way to establish a Real-Time streaming to StraaS!
+- StraaS Live SDK provides an easy way to establish a Real-Time broadcasting to StraaS.
 - Live SDK is the successor of the Streaming SDK, based on Apple's Metal GPU API instead of OpenGL compared to the previous version.
-- Streaming SDK will stop major updates. Because Apple has deprecated OpenGL already, you should consider migrate quickly if still using Streaming SDK.
-- Live SDK is developed by Swift. Full support for Objective-C, but more recommended using Swift.
+- Streaming SDK will stop major updates. Because Apple has deprecated OpenGL already, developers should consider migrate quickly if still using Streaming SDK.
+- Live SDK is developed by Swift. Full support for Objective-C, but Swift is more recommended.
 
 ## Installation
 **Requires Swift 5.0/Xcode 12.2** or later.
@@ -30,124 +30,109 @@ StraaS Live SDK needs the permission of the camera and the microphone. You must 
 After successfully configured application, create a STSLiveManager instance directly.
 
 ``` swift
-self.streamingManager = StreamingManager.getInstance(with: self.memberJWT)
+var liveManager = STSLiveManager(withJWT: kStraaSProdMemberJWT)
 ```
 *JWT* is the broadcaster's member token. Each logged-in StraaS member has a JWT as user identity.
 ([How to get a JWT](https://github.com/StraaS/StraaS-web-document/wiki/Authentication#get-a-member-token))
 
-StreamingManager instance methods execute asynchronously. Delegate method or handler block will be called when operation completed.
-
 ### Preparation
 
-After getting a streaming manager, you should call `prepare` method to put configuration
-in the streaming manager before starting to stream.
+After getting a live manager, you can call `prepare` method to attach camera, audio and preview.
+You can also call `attachCamera`, `attachAudio` and `attachPreview` separately.
+These methods can be called any time, even live event is broadcasting.
 
 ``` swift
-@IBOutlet private weak var previewView: MTHKView?
+var previewView: MTHKView!
 
-private func prepare() {
-   	let config = STSStreamingPrepareConfig()
-	config.outputImageOrientation = UIApplication.shared.statusBarOrientation
-	config.targetOutputSize = CGSize(width: 375, height: 667) // the output size you want
-
-	streamingManager.prepare(previewView: self.previewView!, configuration: config, success: { [weak self] (outputSize) in
-	    self?.startButton.isEnabled = true
-	    self?.settingView.isHidden = false
-	    print("prepare success with output size: \(NSCoder.string(for: outputSize))")
-	}, failure: { [weak self] (error) in
-	    self?.startButton.isEnabled = false
-	    self?.settingView.isHidden = true
-
-	    let errorMessage = "prepare failed with error: \(error.localizedDescription)"
-	    self?.onError(with: "error", errorMessage: errorMessage)
-	})
+liveManager.prepare(camera: AVCaptureDevice.listBackDevices().first,
+                     audio: AVCaptureDevice.default(for: .audio),
+                   preview: previewView) { (error) in
+    print("prepare error = \(error)")
 }
 ```
 
-previewView is a MTHKView where you want to preview the live stream.
+previewView is a MTHKView where you want to preview the video from camera.
 
-If you do not want to set outputSize directly, you can set `fitAllCamera` and `maxResolution` instead. The streaming manager will auto calculate the output size according to the aspect ratio of the preview view and these parameters.
+### Configuration
+
+You can call `setBroadcastConfig` to set a new configuration for broadcast, or use `modifyBroadcastConfig` to change current configuration.
+These methods can also be called any time, but some properties will make effective at next startBroadcast. (Ex. `videoSize`, check `STSLiveBroadcastConfigSetter` to know more.)
+
 ``` swift
-@IBOutlet private weak var previewView: MTHKView?
+let setter = STSLiveBroadcastConfigSetter()
+setter.videoBitrate = 2000 * 1000
+liveManager.setBroadcastConfig(setter: setter)
 
-private func prepare() {
-   	let config = STSStreamingPrepareConfig()
-        config.maxResolution = .resolution720p
-        config.fitAllCamera = false
-
-	streamingManager.prepare(previewView: self.previewView!, configuration: config, success: { [weak self] (outputSize) in
-	    self?.startButton.isEnabled = true
-	    self?.settingView.isHidden = false
-	    print("prepare success with output size: \(NSCoder.string(for: outputSize))")
-	}, failure: { [weak self] (error) in
-	    self?.startButton.isEnabled = false
-	    self?.settingView.isHidden = true
-
-	    let errorMessage = "prepare failed with error: \(error.localizedDescription)"
-	    self?.onError(with: "error", errorMessage: errorMessage)
-	})
+liveManager.modifyBroadcastConfig { (setter) in
+    setter.mirrored = !setter.mirrored
 }
 ```
 
-### STSStreamingManagerDelegate
-You can use [STSStreamingManagerDelegate](https://straas.github.io/Straas-iOS-sdk/StraaSStreamingSDK/Protocols/STSStreamingManagerDelegate.html) to add delegate about error and stream statistics update.
+### STSLiveManagerDelegate
+You can use [STSLiveManagerDelegate] to add delegate about error and broadcast statistics update.
 
 ```swift
-// LiveViewController.swift
-streamingManager.delegate = self
-```
+liveManager.delegate = self
 
-### Start streaming
-
-After prepare succeeds, you will be able to start streaming by the two steps below
-
-- Use createLiveEvent to create a live event, and then use `startStreamingWithLiveId` to start streaming by live event id.
-```swift
-// LiveViewController.swift
-private func startStreamingWithTitle(_ title: String) {
-    let configuration = STSStreamingLiveEventConfig(title: trimmedTitle, listed: true)
-    streamingManager.createLiveEvent(with: configuration, success: { [weak self] (liveId) in
-        self?.startStreamingWithLiveId(liveId)
-    }) { [weak self] (error, liveId) in
-        // error handling
-    }
+func liveManager(_ manager: STSLiveManager, onError error: NSError) {
 }
 ```
 
-- Create a live event on CMS, and then use `startStreamingWithStreamKey` to start streaming by streamKey.
+### Start Live
+
+Before start a live, you should have a ready live event on CMS.
+You can use `createLive` to create it, or use `getLive` to get live event you created.
+
+## One-step
+This sample will create a live event use given title and start it.
+
 ```swift
-// LiveViewController.swift
-private func startStreamingWithStreamKey(_ streamKey: String) {
-    streamingManager.startStreamingWithStreamKey(streamKey, success: { [weak self] in
-        print("Did start streaming with given stream key.")
-        self?.didStartStreaming()
-    }, failure: { [weak self] (error) in
-        // error handling
+let liveTitle = "Hello StraaS!"
+liveManager.startLive(withTitle: liveTitle) { (liveInfo) in
+    print("Live started.")
+} failure: { (error, liveInfo) in
+    print("Start failure.")
+}
+```
+
+## Two-step
+
+You can use `createLive` to create it, or use `getLive` to get `STSLiveInfo` you created.
+And start live with that liveInfo.
+
+```swift
+func createLive() {
+    let liveConfig = STSLiveConfig(withTitle: "Hello StraaS!")
+    liveManager.createLive(withConfig: liveConfig, succeed: { [weak self] (liveInfo) in
+        self?.startLive(liveInfo)
+    }, failure: nil)
+}
+func getLive() {
+    let liveID = ""
+    liveManager.getLive(withLiveID: liveID, succeed: { [weak self] (liveInfo) in
+        self?.startLive(liveInfo)
+    }, failure: nil)
+}
+func startLive(_ liveInfo: STSLiveInfo) {
+    liveManager.startLive(withLiveInfo: liveInfo, succeed: { (liveInfo) in
+        print("Live started.")
+    }, failure: { (error) in
+        print("Start failure.")
     })
 }
 ```
 
-### Stop streaming
+### Stop live
 
-You can call `stopStreaming` to stop streaming and preview.
+Call `stopLive` to stop broadcasting. 
 
 ```swift
-private func stopStreaming() {
-    self.streamingManager.stopStreaming(with: { [weak self] (liveId) in
-        // UI update
-    }) { [weak self] (error, liveId) in
-        // error handling
-    }
-}
+liveManager.stopLive()
 ```
 
-See [API Document](https://straas.github.io/StraaS-iOS-sdk/StraaSStreamingSDK) for more details.
+### End live
 
-### Get StreamStatsReport
-- To get StreamStatsReport, you can call `getStreamingInfo` to retrieve the current stream statistics such as bitrate and fps from StreamStatsReport. You could use Handler to update streaming statistics periodically if you want.
-- Alternatively, you could set `STSStreamingManagerDelegate` to receive `streamingManager(_ : StreamingManager, didUpdate statsReport: STSStreamingStatsReport)` callback.
-```swift
-streamingManager.delegate = self
-```
+Call `endLive` to end live event. This live event will can't startLive any more.
+
 
 You can see API document for more details.
