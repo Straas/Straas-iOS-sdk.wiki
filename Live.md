@@ -30,7 +30,7 @@ StraaS Live SDK needs the permission of the camera and the microphone. You must 
 After successfully configured application, create a STSLiveManager instance directly.
 
 ``` swift
-var liveManager = STSLiveManager(withJWT: kStraaSProdMemberJWT)
+var liveManager = STSLiveManager(withJWT: JWT)
 ```
 *JWT* is the broadcaster's member token. Each logged-in StraaS member has a JWT as user identity.
 ([How to get a JWT](https://github.com/StraaS/StraaS-web-document/wiki/Authentication#get-a-member-token))
@@ -83,7 +83,7 @@ func liveManager(_ manager: STSLiveManager, onError error: NSError) {
 Before start a live, you should have a ready live event on CMS.
 You can use `createLive` to create it, or use `getLive` to get live event you created.
 
-## One-step
+#### One-step
 This sample will create a live event use given title and start it.
 
 ```swift
@@ -95,7 +95,7 @@ liveManager.startLive(withTitle: liveTitle) { (liveInfo) in
 }
 ```
 
-## Two-step
+#### Two-step
 
 You can use `createLive` to create it, or use `getLive` to get `STSLiveInfo` you created.
 And start live with that liveInfo.
