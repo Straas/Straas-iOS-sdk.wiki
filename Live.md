@@ -36,11 +36,11 @@ var liveManager = STSLiveManager(withJWT: JWT)
 ([How to get a JWT](https://github.com/StraaS/StraaS-web-document/wiki/Authentication#get-a-member-token))
 
 ### Preparation
-
-After getting a live manager, you can call `prepare` method to attach camera, audio and preview.
-You can also call `attachCamera`, `attachAudio` and `attachPreview` separately.
-These methods can be called any time, even live event is broadcasting.
-
+  
+After getting a live manager, you can call `prepare` method to attach camera, audio and preview.  
+You can also call `attachCamera`, `attachAudio` and `attachPreview` separately.  
+These methods can be called any time, even live event is broadcasting.  
+  
 ``` swift
 var previewView: MTHKView!
 
@@ -50,14 +50,14 @@ liveManager.prepare(camera: AVCaptureDevice.listBackDevices().first,
     print("prepare error = \(error)")
 }
 ```
-
-previewView is a MTHKView where you want to preview the video from camera.
-
+  
+previewView is a MTHKView where you want to preview the video from camera.  
+  
 ### Configuration
-
-You can call `setBroadcastConfig` to set a new configuration for broadcast, or use `modifyBroadcastConfig` to change current configuration.
-These methods can also be called any time, but some properties will make effective at next startBroadcast. (Ex. `videoSize`, check `STSLiveBroadcastConfigSetter` to know more.)
-
+  
+You can call `setBroadcastConfig` to set a new configuration for broadcast, or use `modifyBroadcastConfig` to change current configuration.  
+These methods can also be called any time, but some properties will make effective at next startLive. (Ex. `videoSize`, check `STSLiveBroadcastConfigSetter` to know more.)
+  
 ``` swift
 let setter = STSLiveBroadcastConfigSetter()
 setter.videoBitrate = 2000 * 1000
@@ -67,25 +67,25 @@ liveManager.modifyBroadcastConfig { (setter) in
     setter.mirrored = !setter.mirrored
 }
 ```
-
+  
 ### STSLiveManagerDelegate
-You can use [STSLiveManagerDelegate] to add delegate about error and broadcast statistics update.
-
+You can use [STSLiveManagerDelegate] to add delegate about error and broadcast statistics update.  
+  
 ```swift
 liveManager.delegate = self
 
 func liveManager(_ manager: STSLiveManager, onError error: NSError) {
 }
 ```
-
+  
 ### Start Live
-
-Before start a live, you should have a ready live event on CMS.
-You can use `createLive` to create it, or use `getLive` to get live event you created.
-
+  
+Before start a live, you should have a ready live event on CMS.  
+You can use `createLive` to create it, or use `getLive` to get live event you created.  
+  
 #### One-step
-This sample will create a live event use given title and start it.
-
+This sample will create a live event with given title and start it.  
+  
 ```swift
 let liveTitle = "Hello StraaS!"
 liveManager.startLive(withTitle: liveTitle) { (liveInfo) in
@@ -94,12 +94,12 @@ liveManager.startLive(withTitle: liveTitle) { (liveInfo) in
     print("Start failure.")
 }
 ```
-
+  
 #### Two-step
-
-You can use `createLive` to create it, or use `getLive` to get `STSLiveInfo` you created.
-And start live with that liveInfo.
-
+  
+You can use `createLive` to create it, or use `getLive` to get `STSLiveInfo` you created.  
+And start live with that liveInfo.  
+  
 ```swift
 func createLive() {
     let liveConfig = STSLiveConfig(withTitle: "Hello StraaS!")
@@ -123,16 +123,16 @@ func startLive(_ liveInfo: STSLiveInfo) {
 ```
 
 ### Stop live
-
-Call `stopLive` to stop broadcasting. 
-
+  
+Call `stopLive` to stop broadcasting.  
+  
 ```swift
 liveManager.stopLive()
 ```
-
+  
 ### End live
-
-Call `endLive` to end live event. This live event will can't startLive any more.
-
-
-You can see API document for more details.
+  
+Call `endLive` to end live event. This live event will can't startLive any more.  
+  
+  
+You can see API document for more details.  
