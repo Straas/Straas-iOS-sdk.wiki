@@ -135,4 +135,17 @@ liveManager.stopLive()
 Call `endLive` to end live event. This live event will can't startLive any more.  
   
   
-You can see API document for more details.  
+  
+### Video Filter
+  
+You can use `STSBroadcastFilter` to make some effect at every image.  
+For example, you can use `STSBroadcastBlackWhiteFilter` to make Black-White effect, `STSBroadcastBeautyFaceEffect` can smooth and whitening faces.  
+  
+```swift
+var filter = STSBroadcastBlackWhiteFilter()
+liveManager.filters.append(filter)
+```
+
+You can subclass `STSBroadcastFilter` and implement protocol `STSBroadcastFilterDelegate` to make customized filter.  
+  
+Note: Objective-C can't subclass STSBroadcastFilter because it's written in Swift.
