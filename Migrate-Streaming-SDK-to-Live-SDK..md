@@ -19,4 +19,4 @@ For example, start a 720p and using **portrait** orientation will get Size(w:720
 4. `captureDevicePosition` removed.  
 Use **attachCamera** to set captureDevice directly, you can use **listFrontDevices** and **listBackDevices** to get them.
 5. `flipFrontCameraOutputHorizontally` is renamed to `mirrored`.
-6. 
+6. `audioEnabled` is redefined to `muted`.
