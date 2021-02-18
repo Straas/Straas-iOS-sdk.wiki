@@ -20,3 +20,13 @@ For example, start a 720p and using **portrait** orientation will get Size(w:720
 Use **attachCamera** to set captureDevice directly, you can use **listFrontDevices** and **listBackDevices** to get them.
 5. `flipFrontCameraOutputHorizontally` is renamed to `mirrored`.
 6. `audioEnabled` is redefined to `muted`.
+  
+### Filter
+Filters in Streaming SDK is implemented by OpenGLES, it's not longer support in Live SDK.  
+Live SDK still provide `STSBroadcastBeautyFaceEffect` to make beauty effect.  
+If you have customized filter based on OpenGLES, you have to reimplement it with __CoreImage__.  
+```swift
+func execute(_ image: CIImage, info: CMSampleBuffer?) -> CIImage {
+    return image
+}
+```
